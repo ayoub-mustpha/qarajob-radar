@@ -1,9 +1,9 @@
+name: Update QARAJob Live Feed
+
 on:
   schedule:
-    # Exécution automatique toutes les 3 heures (07h -> 22h heure de Paris env.)
-    # Avec la rotation JSearch (1 req/run), cela reste à 180-186 req/mois (< 200).
     - cron: '0 6,9,12,15,18,21 * * *'
-  workflow_dispatch: # Permet de déclencher le scan en 1 clic
+  workflow_dispatch:
 
 permissions:
   contents: write
