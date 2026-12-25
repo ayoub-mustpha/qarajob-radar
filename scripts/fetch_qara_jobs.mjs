@@ -1,5 +1,4 @@
-// Collecteur QARA / Dispositifs Médicaux pour QARAJob Live (GitHub Actions)
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const TIMEOUT_MS = 15000;
@@ -42,6 +41,14 @@ const BREEZY = ['upsa'];
 const PERSONIO = ['floy', 'vivira'];
 const PINPOINT = ['advitaortho'];
 
+// Rotation JSearch : 1 seule requête par run (6 runs/jour = max 186 req/mois < 200)
+const JSEARCH_QUERIES = [
+  'affaires reglementaires dispositifs medicaux France',
+  'QARA ISO 13485 qualite France',
+  'ingenieur qualite sante materiovigilance France'
+];
+const JSEARCH_CACHE_MAX_AGE_MS = 14 * 24 * 60 * 60 * 1000;
+
 const GENERALIST_SLUGS = new Set([
   'alten', 'sgs', 'rhpartners', 'fusionconsulting', 'doctolib', 'sunday-natural'
 ]);
@@ -50,8 +57,9 @@ const SOURCE_PRIORITY = {
   SmartRecruiters: 100, Ashby: 100, Greenhouse: 100, 'Greenhouse EU': 100,
   Recruitee: 100, Workable: 95, Teamtailor: 95, 'Breezy HR': 95,
   Personio: 95, Pinpoint: 95, 'France Travail': 88, APEC: 80,
-  LinkedIn: 76, WTTJ: 76, Indeed: 68, 'Adzuna FR': 62, JSearch: 60,
-  'The Muse': 45, Arbeitnow: 45, Remotive: 40, Jobicy: 38, Himalayas: 35
+  LinkedIn: 76, WTTJ: 76, Hellowork: 72, Kelly: 70, Indeed: 68,
+  'Adzuna FR': 62, JSearch: 60, 'The Muse': 45, Arbeitnow: 45,
+  Remotive: 40, Jobicy: 38, Himalayas: 35
 };
 
 // ---------------------------------------------------------------------------
@@ -97,7 +105,7 @@ async function fetchWithTimeout(url, opts = {}, timeoutMs = TIMEOUT_MS) {
     return await fetch(url, {
       ...opts,
       signal: ctrl.signal,
-      headers: { 'User-Agent': 'QARAJob-Radar/1.1', ...(opts.headers || {}) }
+      headers: { 'User-Agent': 'QARAJob-Radar/1.2', ...(opts.headers || {}) }
     });
   } finally {
     clearTimeout(timer);
@@ -164,7 +172,7 @@ async function fetchFranceTravail() {
         grant_type: 'client_credentials',
         client_id: clientId,
         client_secret: clientSecret,
-        scope: 'api_offresdemploiv2 o2dsoffre'
+        scope: 'api_offresdemploi v2 o2dsoffre'.replace(' v2', 'v2')
       })
     }
   );
@@ -396,7 +404,7 @@ async function fetchRecruitee(slug) {
 }
 
 // ---------------------------------------------------------------------------
-// 4. APIS PUBLIQUES + ADZUNA / JSEARCH OPTIONNELS (SECRETS SERVEUR)
+// 4. APIS PUBLIQUES + ADZUNA / JSEARCH OPTIONNELS (QUOTA-SAFE)
 // ---------------------------------------------------------------------------
 async function fetchTheMuse() {
   const urls = [
@@ -512,41 +520,87 @@ async function fetchAdzunaOptional() {
   return { skipped: false, items: out };
 }
 
+async function loadPreviousJSearchJobs() {
+  try {
+    const content = await readFile(join('docs', 'jobs.json'), 'utf8');
+    const parsed = JSON.parse(content);
+    const list = Array.isArray(parsed?.jobs) ? parsed.jobs : [];
+    const cutoff = Date.now() - JSEARCH_CACHE_MAX_AGE_MS;
+    return list.filter((j) => {
+      if (!j || !j.fromJSearch || !j.url) return false;
+      const ts = Date.parse(j.date || j.cachedAt || '');
+      return !Number.isNaN(ts) && ts >= cutoff;
+    });
+  } catch {
+    return [];
+  }
+}
+
 async function fetchJSearchOptional() {
   const key = process.env.RAPIDAPI_KEY;
   if (!key) return { skipped: true, items: [] };
-  const queries = [
-    'affaires reglementaires dispositifs medicaux France',
-    'QARA ISO 13485 qualite France'
-  ];
-  const out = [];
-  for (const q of queries) {
-    try {
-      const d = await getJson(
-        `https://jsearch.p.rapidapi.com/search?query=${encodeURIComponent(q)}&page=1&num_pages=1&country=fr&date_posted=week`,
-        { headers: { 'x-rapidapi-key': key, 'x-rapidapi-host': 'jsearch.p.rapidapi.com' } }
-      );
-      for (const j of d.data || []) {
-        const pub = j.job_publisher || 'JSearch';
-        const label = /apec/i.test(pub) ? 'APEC'
-          : (/linkedin/i.test(pub) ? 'LinkedIn'
-            : (/indeed/i.test(pub) ? 'Indeed'
-              : (/welcome/i.test(pub) ? 'WTTJ' : 'JSearch')));
-        out.push({
-          sourceLabel: label, isPureHealth: false,
-          title: j.job_title, company: j.employer_name || 'Entreprise',
-          url: j.job_apply_link || j.job_google_link,
-          location: [j.job_city, j.job_state, j.job_country].filter(Boolean).join(', ') || 'France',
-          date: j.job_posted_at_datetime_utc,
-          description: stripHtml(j.job_description || ''),
-          salary: (j.job_min_salary || j.job_max_salary) ? `${j.job_min_salary || ''}-${j.job_max_salary || ''} ${j.job_salary_currency || 'EUR'}`.trim() : '',
-          explicitWorkMode: j.job_is_remote ? 'remote' : '',
-          explicitContract: j.job_employment_type || ''
-        });
-      }
-    } catch {}
+
+  // Conserve les offres JSearch des rotations précédentes (< 14 jours)
+  const preserved = await loadPreviousJSearchJobs();
+
+  // 1 seule requête par run (num_pages=1 -> 1 crédit RapidAPI)
+  // Avec un cron 6×/jour (06,09,12,15,18,21 UTC), chaque requête tourne 2×/jour
+  // et le total reste <= 186 req/mois (< plafond gratuit 200 req/mois).
+  const utcHour = new Date().getUTCHours();
+  const queryIndex = Math.floor(utcHour / 3) % JSEARCH_QUERIES.length;
+  const query = JSEARCH_QUERIES[queryIndex];
+  console.log(`[JSearch] Requête ${queryIndex + 1}/${JSEARCH_QUERIES.length} : ${query}`);
+
+  const merged = new Map();
+  for (const prev of preserved) merged.set(normUrl(prev.url), prev);
+
+  try {
+    // Attention : laisser num_pages=1 (num_pages=2 consomme 2 crédits par appel)
+    const d = await getJson(
+      `https://jsearch.p.rapidapi.com/search?query=${encodeURIComponent(query)}&page=1&num_pages=1&country=fr&date_posted=week`,
+      { headers: { 'x-rapidapi-key': key, 'x-rapidapi-host': 'jsearch.p.rapidapi.com' } }
+    );
+    const nowIso = new Date().toISOString();
+
+    for (const j of d.data || []) {
+      const jobUrl = j.job_apply_link || j.job_google_link;
+      if (!jobUrl) continue;
+      const pub = j.job_publisher || 'JSearch';
+      const label = /apec/i.test(pub) ? 'APEC'
+        : (/linkedin/i.test(pub) ? 'LinkedIn'
+          : (/indeed/i.test(pub) ? 'Indeed'
+            : (/welcome/i.test(pub) ? 'WTTJ'
+              : (/hellowork/i.test(pub) ? 'Hellowork'
+                : (/kelly/i.test(pub) ? 'Kelly' : 'JSearch')))));
+
+      merged.set(normUrl(jobUrl), {
+        sourceLabel: label,
+        isPureHealth: false,
+        fromJSearch: true,
+        cachedAt: nowIso,
+        title: j.job_title,
+        company: j.employer_name || 'Entreprise',
+        url: jobUrl,
+        location: [j.job_city, j.job_state, j.job_country].filter(Boolean).join(', ') || 'France',
+        date: j.job_posted_at_datetime_utc || nowIso,
+        description: stripHtml(j.job_description || ''),
+        salary: (j.job_min_salary || j.job_max_salary)
+          ? `${j.job_min_salary || ''}-${j.job_max_salary || ''} ${j.job_salary_currency || 'EUR'}`.trim()
+          : '',
+        explicitWorkMode: j.job_is_remote ? 'remote' : '',
+        explicitContract: j.job_employment_type || ''
+      });
+    }
+
+    return { skipped: false, items: Array.from(merged.values()) };
+  } catch (e) {
+    const msg = String(e.message || 'err');
+    const reason = /429/.test(msg)
+      ? 'HTTP 429 (quota 200/mois)'
+      : (/403/.test(msg) ? 'HTTP 403 (non abonné)' : msg.slice(0, 32));
+    console.warn(`[WARN] JSearch FR : ${reason} (cache conservé : ${preserved.length} offre(s))`);
+    return { skipped: false, items: Array.from(merged.values()), error: reason };
   }
-  return { skipped: false, items: out };
 }
 
 // ---------------------------------------------------------------------------
@@ -565,7 +619,11 @@ async function main() {
       }
       const items = Array.isArray(res) ? res : (res?.items || []);
       const validCount = items.filter((j) => j && j.url && isValidQara(j.title, j.description, Boolean(j.isPureHealth))).length;
-      sourceHealth[label] = { status: 'ok', count: validCount };
+      if (res && !Array.isArray(res) && res.error) {
+        sourceHealth[label] = { status: 'error', count: validCount, reason: String(res.error).slice(0, 40) };
+      } else {
+        sourceHealth[label] = { status: 'ok', count: validCount };
+      }
       if (items.length) raw.push(...items);
     } catch (e) {
       sourceHealth[label] = { status: 'error', count: 0, reason: String(e.message || 'err').slice(0, 32) };
