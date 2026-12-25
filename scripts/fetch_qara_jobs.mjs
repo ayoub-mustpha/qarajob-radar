@@ -1,4 +1,4 @@
-// scripts/fetch_qara_jobs.mjs (v2.4 — +17 sources FR MedTech/Pharma/CRO & Talent-Soft RSS)
+// scripts/fetch_qara_jobs.mjs (v2.5 — post-run v2.4 : 80/80 OK)
 // Collecteur QARA / Dispositifs Médicaux pour QARAJob Live (GitHub Actions)
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -7,14 +7,13 @@ const TIMEOUT_MS = 15000;
 const MAX_DESC = 6000;
 
 // ---------------------------------------------------------------------------
-// LISTE DES ENTREPRISES & ATS (v2.4 : France Travail v2 retiré)
+// LISTE DES ENTREPRISES & ATS (80 sources actives)
 // ---------------------------------------------------------------------------
 const SMARTRECRUITERS = [
   'Eurofins', 'Nemera', 'AdvancedMedicalSolutions1', 'URGO1',
   'Santen', 'Ergomed', 'EVERSANA1', 'Lonza', 'FusionConsulting',
   'PhoenixOCP', 'Vetoquinol', 'AbbVie', 'ABL2',
   'GroupeHospitalierParisSaintJoseph', 'ALTEN', 'SGS',
-  // Nouveaux v2.4 (IDF / France)
   'BIOGARAN', 'QIMA'
 ];
 
@@ -30,22 +29,16 @@ const GREENHOUSE = [
   'iovancebiotherapeutics', 'veracyte', 'telixus',
   'inspiremedicalsystemsinc', 'lightforceorthodontics', 'personalisinc',
   'mirumpharmaceuticals', 'alnylampharmaceuticals', 'anteristech', 'kailera',
-  'ogt', 'aoporphanpharmaceuticalsgmbh', 'clinchoice',
-  // Nouveau v2.4 (CRO avec poste Regulatory & Start Up France)
-  'pfm'
+  'ogt', 'aoporphanpharmaceuticalsgmbh', 'clinchoice', 'pfm'
 ];
 
 const RECRUITEE = [
-  'juvisepharmaceuticals', 'mediantechnologies', 'rhpartners',
-  // Nouveau v2.4 (Neolys Diagnostics — diagnostic in vitro)
-  'alaragroup'
+  'juvisepharmaceuticals', 'mediantechnologies', 'rhpartners', 'alaragroup'
 ];
 
 // Workable (v3 list + v2 full description, avec repli v1 widget)
 const WORKABLE = [
-  'withings',
-  // Nouveaux v2.4 (Boulogne 92, Clichy 92, Paris 75)
-  'excelya', 'corwave-1', 'robeaute'
+  'withings', 'excelya', 'corwave-1', 'robeaute'
 ];
 
 // Flux RSS Teamtailor
@@ -53,13 +46,12 @@ const TEAMTAILOR_RSS = [
   { company: 'Ividata Life Sciences', url: 'https://recrutement.ividata.com/jobs.rss', isPureHealth: true },
   { company: 'Implicity', url: 'https://implicity.teamtailor.com/jobs.rss', isPureHealth: true },
   { company: 'PolyPeptide', url: 'https://careers.polypeptide.com/jobs.rss', isPureHealth: true },
-  // Nouveaux v2.4 (Paris MedTech + ISO 13485 FR)
   { company: 'Damae Medical', url: 'https://damaemedical.teamtailor.com/jobs.rss', isPureHealth: true },
   { company: 'BIOSerenity', url: 'https://careers.bioserenity.com/jobs.rss', fallbackUrl: 'https://bioserenity-1743515112.teamtailor.com/jobs.rss', isPureHealth: true },
   { company: 'IMSM', url: 'https://imsm.teamtailor.com/jobs.rss', isPureHealth: false }
 ];
 
-// Nouveaux flux RSS gratuits Talent-Soft (grands acteurs santé / DM / biologie FR)
+// Flux RSS gratuits Talent-Soft (grands acteurs santé / DM / biologie FR)
 const TALENTSOFT_RSS = [
   { company: 'Macopharma', host: 'macopharma-career.talent-soft.com', defaultLoc: 'Mouvaux (59), France', isPureHealth: true },
   { company: 'Vygon', host: 'vygon-career.talent-soft.com', defaultLoc: 'Écouen (95), France', isPureHealth: true },
@@ -71,11 +63,7 @@ const TALENTSOFT_RSS = [
 ];
 
 const BREEZY = ['upsa'];
-const PERSONIO = [
-  'floy', 'vivira',
-  // Nouveau v2.4 (MedTech remote FR/EU)
-  'dornier-medtech'
-];
+const PERSONIO = ['floy', 'vivira', 'dornier-medtech'];
 const PINPOINT = ['advitaortho'];
 
 // Rotation JSearch : 1 seule requête par run (6 runs/jour = ~180 req/mois < 200)
@@ -87,12 +75,10 @@ const JSEARCH_QUERIES = [
 ];
 const JSEARCH_CACHE_MAX_AGE_MS = 14 * 24 * 60 * 60 * 1000;
 
-// Entreprises multi-secteurs / non exclusivement MedTech-Pharma
 const GENERALIST_SLUGS = new Set([
   'alten', 'sgs', 'rhpartners', 'fusionconsulting', 'doctolib', 'sunday-natural', 'eurofins', 'qima'
 ]);
 
-// Aligné sur BLACKLIST_DOMAINS de qarajob-live.html
 const BLACKLIST_DOMAINS = ['jobleads', 'jobgether', 'jooble', 'talent.com', 'trabajo', 'bizme'];
 
 const SOURCE_PRIORITY = {
@@ -116,6 +102,22 @@ const NAMED_ENTITIES = {
 // ---------------------------------------------------------------------------
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+function canonicalCompanyKey(name) {
+  const n = norm(name).trim();
+  if (/^meent\b/.test(n)) return 'meent';
+  if (/^precision\s+(?:for\s+medicine|medicine\s+group)\b/.test(n)) return 'precision-for-medicine';
+  if (/^septodont\b/.test(n)) return 'septodont';
+  return n;
+}
+
+function normTitlePair(t) {
+  return norm(t)
+    .replace(/[–—-]/g, ' ')
+    .replace(/\b(?:h\s*\/\s*f|f\s*\/\s*h|h\/f\/x|f\/h\/x)\b/g, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
 
 function decodeEntities(str) {
   let s = String(str || '');
@@ -143,12 +145,14 @@ function decodeEntities(str) {
 function stripHtml(html) {
   if (!html) return '';
   return decodeEntities(html)
+    .replace(/\r\n?/g, '\n')
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
     .replace(/<br\s*\/?>/gi, '\n')
     .replace(/<\/(?:p|li|div|h[1-6]|tr)>/gi, '\n')
     .replace(/<li[^>]*>/gi, '- ')
     .replace(/<[^>]*>/g, ' ')
+    .replace(/^\s*\d+(?:\.\d+){2,}\s*$/gm, '')
     .replace(/\u00a0/g, ' ')
     .replace(/[ \t]+/g, ' ')
     .replace(/\n[ \t]+/g, '\n')
@@ -200,7 +204,7 @@ async function fetchWithTimeout(url, opts = {}, timeoutMs = TIMEOUT_MS) {
     return await fetch(url, {
       ...opts,
       signal: ctrl.signal,
-      headers: { 'User-Agent': 'QARAJob-Radar/2.4', ...(opts.headers || {}) }
+      headers: { 'User-Agent': 'QARAJob-Radar/2.5', ...(opts.headers || {}) }
     });
   } finally {
     clearTimeout(timer);
@@ -231,7 +235,7 @@ async function getText(url, opts = {}) {
 }
 
 // ---------------------------------------------------------------------------
-// FILTRE MÉTIER QARA v2.4
+// FILTRE MÉTIER QARA v2.5
 // ---------------------------------------------------------------------------
 function isValidQara(title, desc, isPureHealth = false) {
   const rawTitle = cleanTitle(title);
@@ -272,24 +276,34 @@ function isValidQara(title, desc, isPureHealth = false) {
 }
 
 // ---------------------------------------------------------------------------
-// 1. NOUVEAU CONNECTEUR : TALENT-SOFT RSS (Grands acteurs FR sans clé API)
+// 1. CONNECTEUR : TALENT-SOFT RSS (nettoyage codes internes & villes IDF)
 // ---------------------------------------------------------------------------
+function formatFrenchCityNice(rawCity) {
+  const c = cleanInline(rawCity).replace(/^si[eè]ge\s*-\s*/i, '');
+  const cNorm = norm(c);
+  if (/kremlin[\s-]*bicetre/.test(cNorm)) return 'Le Kremlin-Bicêtre (94), France';
+  if (/\becouen\b/.test(cNorm)) return 'Écouen (95), France';
+  if (/\bvillejuif\b/.test(cNorm)) return 'Villejuif (94), France';
+  if (/\bmouvaux\b/.test(cNorm)) return 'Mouvaux (59), France';
+  if (/issy[\s-]*les[\s-]*moulineaux/.test(cNorm)) return 'Issy-les-Moulineaux (92), France';
+  const pretty = (c === c.toUpperCase() && c.length > 3)
+    ? c.toLowerCase().replace(/(^|[\s\-'])([a-zà-ÿ])/g, (_, sep, ch) => sep + ch.toUpperCase())
+    : c;
+  return /\b(france|fr)\b/i.test(pretty) ? pretty : `${pretty}, France`;
+}
+
 function extractTalentSoftLocation(title, desc, defaultLoc) {
   const lieuMatch = String(desc || '').match(/(?:lieu(?:\s+de\s+travail)?|localisation)\s*:\s*([^<\n|;•]{2,56})/i);
   if (lieuMatch) {
     const city = cleanInline(lieuMatch[1]);
-    if (city && !/^france$/i.test(city)) {
-      return /\b(france|fr)\b/i.test(city) ? city : `${city}, France`;
-    }
+    if (city && !/^france$/i.test(city)) return formatFrenchCityNice(city);
   }
   const parenRe = /\(([A-ZÀ-Ÿ][A-Za-zÀ-ÿ0-9\s'\-]{2,34})\)/g;
   const ignoreRe = /^(?:h\/f|f\/h|f\/h\/x|h\/f\/x|cdi|cdd|stage|alternance|interim|\d+\s*mois|temps\s+plein|full[\s-]*time|hybride|remote)$/i;
   let pm;
   while ((pm = parenRe.exec(String(title || ''))) !== null) {
     const candidate = cleanInline(pm[1]);
-    if (!ignoreRe.test(candidate) && candidate.length >= 3) {
-      return /\b(france|fr)\b/i.test(candidate) ? candidate : `${candidate}, France`;
-    }
+    if (!ignoreRe.test(candidate) && candidate.length >= 3) return formatFrenchCityNice(candidate);
   }
   return defaultLoc || 'France';
 }
@@ -464,7 +478,6 @@ async function fetchWorkable(slug) {
     }
     return out;
   } catch {
-    // Repli v1 widget si v3 indisponible
     const d = await getJson(`https://apply.workable.com/api/v1/widget/accounts/${encodeURIComponent(slug)}`);
     return (d.jobs || []).map((j) => ({
       sourceLabel: 'Workable', isPureHealth: true,
@@ -645,7 +658,7 @@ async function fetchTheMuse() {
 function enrichArbeitnowLocation(loc, url, desc) {
   const base = cleanInline(loc || 'Europe');
   const lNorm = norm(base);
-  const dNorm = norm(String(desc || '').slice(0, 1400));
+  const dNorm = norm(String(desc || '').slice(0, 4000));
   if (/arbeitnow\.co\.uk/i.test(url) && !/\b(uk|united\s+kingdom|england|scotland|wales|london)\b/.test(lNorm)) {
     return `${base}, UK`;
   }
@@ -825,7 +838,7 @@ async function fetchJSearchOptional() {
 // ---------------------------------------------------------------------------
 // 5. ORCHESTRATION, GÉOLOCALISATION FR, DÉDUPLICATION & EXPORT docs/jobs.json
 // ---------------------------------------------------------------------------
-const isFrLoc = (loc) => /\b(france|fr|paris|lyon|bordeaux|martillac|idf|nantes|strasbourg|entzheim|agen|dijon|annecy|marseille|toulouse|clermont|lille|mouvaux|rennes|nice|saint-maur|saint-mande|saint-romain-de-popey|charenton|nogent|valmondois|ecouen|villejuif|kremlin|creteil|clichy|colombes|boulogne|issy|94\d{3}|92\d{3}|91\d{3}|95\d{3}|75\d{3}|69\d{3}|59\d{3}|67\d{3})\b/i.test(norm(loc || ''));
+const isFrLoc = (loc) => /\b(france|fr|paris|lyon|bordeaux|martillac|idf|nantes|strasbourg|entzheim|agen|dijon|annecy|marseille|toulouse|clermont|lille|mouvaux|rennes|nice|saint-maur|saint-mande|saint-romain-de-popey|charenton|nogent|valmondois|ecouen|villejuif|kremlin|creteil|clichy|colombes|boulogne|issy|gidy|castres|94\d{3}|92\d{3}|91\d{3}|95\d{3}|75\d{3}|69\d{3}|59\d{3}|67\d{3})\b/i.test(norm(loc || ''));
 
 function extractExplicitCityMeta(title, desc) {
   const re = /(?:poste\s+(?:est\s+)?bas[eé][e]?|bas[eé][e]?|based\s+in)\s+(?:[aà]\s+)?([A-ZÀ-Ÿa-zà-ÿ][A-ZÀ-Ÿa-zà-ÿ'\s-]{2,26})(?=\s*[,;().\n]|$)/i;
@@ -955,7 +968,7 @@ async function main() {
       byUrl.set(u, pickWinner(byUrl.get(u), job));
       continue;
     }
-    const pair = `${norm(job.company).trim()}::${norm(job.title).trim()}`;
+    const pair = `${canonicalCompanyKey(job.company)}::${normTitlePair(job.title)}`;
     if (byPair.has(pair)) {
       const prev = byPair.get(pair);
       const winner = pickWinner(prev, job);
