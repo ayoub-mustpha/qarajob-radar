@@ -1,0 +1,50 @@
+name: Update QARAJob Live Feed
+
+on:
+  schedule:
+    # Exécution automatique toutes les 3 heures (07h -> 22h heure de Paris env.)
+    - cron: '0 6,9,12,15,18,21 * * *'
+  workflow_dispatch: # Permet de déclencher le scan en 1 clic
+
+permissions:
+  contents: write
+
+concurrency:
+  group: qarajob-feed-update
+  cancel-in-progress: false
+
+jobs:
+  fetch-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Collect QARA jobs (France Travail v2 + ATS + APIs)
+        env:
+          FRANCE_TRAVAIL_CLIENT_ID: ${{ secrets.FRANCE_TRAVAIL_CLIENT_ID }}
+          FRANCE_TRAVAIL_CLIENT_SECRET: ${{ secrets.FRANCE_TRAVAIL_CLIENT_SECRET }}
+          ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+          ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+          RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
+        run: node scripts/fetch_qara_jobs.mjs
+
+      - name: Commit & push docs/jobs.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/jobs.json
+          if git diff --cached --quiet; then
+            echo "Aucun changement détecté dans docs/jobs.json."
+          else
+            git commit -m "chore: refresh QARA jobs.json ($(date -u '+%Y-%m-%d %H:%M UTC'))"
+            git pull --rebase --autostash origin main
+            git push origin HEAD:main
+          fi
