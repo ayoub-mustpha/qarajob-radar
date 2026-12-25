@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-25T12:55:21.758Z",
-  "count": 212,
+  "generatedAt": "2026-12-25T14:41:05.025Z",
+  "count": 213,
   "stats": {
-    "Arbeitnow": 3,
+    "Arbeitnow": 4,
     "Jobicy": 2,
     "Himalayas": 5,
     "Adzuna FR": 16,
@@ -36,7 +36,7 @@
     },
     "Arbeitnow": {
       "status": "ok",
-      "count": 4
+      "count": 5
     },
     "Remotive": {
       "status": "ok",
@@ -275,6 +275,17 @@
     {
       "sourceLabel": "Arbeitnow",
       "isPureHealth": false,
+      "title": "Senior Scientist, Biomedical (K Solutions & Platform) – Oncology",
+      "company": "Owkin",
+      "url": "https://www.arbeitnow.fr/jobs/companies/owkin/senior-scientist-biomedical-k-solutions-platform-oncology-paris-321951",
+      "location": "Paris",
+      "date": "2026-12-25T12:40:20.000Z",
+      "description": "About us\nOwkin is an agentic AI company pioneering Biological Artificial Superintelligence to solve problems in biology where human researchers alone have failed.\nOwkin builds K Pro - an AI scientist for pharmaceutical research and strategic decision-making. K Pro orchestrates a suite of AI skills and tools to decode complex biology, accelerate research, and dramatically increase productivity.\nK Pro is built on Owkin’s unrivalled multimodal patient data network, state-of-the-art AI for biology and a decade of experience working with pharmaceutical partners.\nPosition is based in our Paris office or remotely in France, UK or Germany. \nPlease submit your CV and application in English \n\nAbout the role:\nWe are looking for an oncology-trained scientist to be the biomedical expert behind K, our agentic AI product for pharma and biotech teams. The role is a mix of Solutions and Platform work, with Solutions as the priority (about 90% Solutions and 10% Platform). Experience working with multimodal patient data including clinical, omics modalities like scRNAseq, spatial transcriptomics is a plus.\n\nThis role will require close collaboration with forward engineering scientists, product managers, data engineers, and biomedical scientists. You will work directly and closely with clients, and Owkin’s Sales, CSM and R&T solutions teams on K trials, scoping use cases, and running focused demos, ensuring K meets the scientific standards that pharma partners expect. The role involves presenting to scientists from Pharmas, BioTechs and other client groups, handling feedback, and explaining how an AI product reaches its answers.\n\nInternally, you will act as the scientific conscience of the product. You will test it, evaluate it, challenge it, and turn what you learn from clients into product improvements. \n\nIn particular, you will be responsible for:\n\nSOLUTIONS \nSupport Clients for K (main focus) \nAddressing the needs of clients at all different phases, from their discovering K, to testing K, and to being an active customer in need of support and/or custom agent development. ,\nParticularly leveraging your biological and scientific expertise, examples of tasks can be:\n- Designing focused demos and use cases for clients testing K in trials and workshops, based on the client's therapeutic area and questions.\n\n- Scoping use cases with clients and with the Solutions team, and helping deliver K projects.\n\n- Handling client feedback on irregular query outputs.\n\n- Re-testing and refining the user prompts; reducing irregularities in the outputs.\n\n- Giving ad hoc scientific input on ongoing client projects.\n\nScientific quality, testing and evaluation of K \n- Testing every new capability before it is shared with clients, to make sure it is scientifically robust.\n\n- Joining the evaluation team as the BioMed expert.\n\n- Monitoring the scientific accuracy of K's outputs, including skills and apps, by writing queries with expected results for well-established findings in the field and drawing on your own expertise. Manually reviewing outputs so K keeps the scientific standards that builds pharma trust.\n\n- Writing and reviewing product documentation and supporting material for scientific soundness, allowing clients to understand how K works.\n\nPLATFORM \nOwkin Autopilot \n- Critically reviewing outputs from internal AI-generated research hypotheses and reports.\n\nProduct feedback loop \n- Turning lessons from trials into product feedback that improves the customer experience and satisfaction.\n\n- Reporting all bugs and incidents, suggesting improvements to the user interface and collecting user feedback.\n\n- Tracking \"repair\" status for reported issues, so product iterations stay linked to what clients actually experienced.\n\n- Working with Product, Platform and Data Science to prioritise fixes and improvements.\n\n- Supporting data curation and ingestion into the platform using your understanding of the data modalities involved.\n\nAbout you\nRequired qualifications / experience:\n- PhD in Oncology, Cancer Biology, Immuno-oncology or a related field, followed by relevant post-doctoral or industry experience (and ideally both)..\n\n- Strong oncology background, with in-depth knowledge of cancer biology, drug discovery biology and, ideally, immuno-oncology, cell signalling pathways or genomics.\n\n- An appetite for engaging with clients and presenting to pharma scientists. Prior client-facing experience is not required.\n\n- Excellent written and oral communication in English. You should be able to explain scientific results and technical limitations clearly to a pharma client base.\n\n- Ability to adapt your messaging to a variety of audiences, from one-to-one with fellow scientists to cross functional panel or group presentations.\n\n- Rigour and attention to detail; you are able to judge whether an output is scientifically correct and to notice subtle errors.\n\n- Ability to work across teams (Solutions, Product, Platform, Data Science, Medical) in a fast-paced, product-led commercial environment.\n\n- Strong interest in healthcare and AI, and a working knowledge of LLM-based or agentic tools. You use them already, even at a basic level, and understand their main strengths and limitations (for example, hallucinations and the need for verification). Expert-level technical skills are not required.\n\n- Interest in the intersection of healthcare and AI and already comfortable working with LLM-based or agentic tools, and with prompt design and testing.\n\nStrong plus, if you have experience in the following:\n- Patient-level data modalities such as single-cell or spatial omics, histopathology/imaging, transcriptomics, or multi-omics.\n\n- Prior involvement in data science or AI projects applied to biomedical questions.\n\n- Product testing\n\n- Prompts design and testing\n\n- Evaluation of AI/LLM generated outputs.\n\n- Working with pharma or biotech.\n\nYou'll be a good fit if you:\n- Can tell a scientifically correct answer from a plausible-sounding one, and you want to",
+      "explicitWorkMode": ""
+    },
+    {
+      "sourceLabel": "Arbeitnow",
+      "isPureHealth": false,
       "title": "Senior Medical Device Complaints Specialist",
       "company": "Sharkninjaoperatingllc",
       "url": "https://www.arbeitnow.co.uk/jobs/companies/sharkninjaoperatingllc/senior-medical-device-complaints-specialist-battersea-power-station-229102",
@@ -384,7 +395,7 @@
       "title": "Chargé Affaires Réglementaires Dispositifs Médicaux H/F- CDI",
       "company": "Septodont Sas",
       "url": "https://www.adzuna.fr/details/6020020418?utm_medium=api&utm_source=d2706a58",
-      "location": "France",
+      "location": "Saint-Maur-des-Fossés (94), France",
       "date": "2026-12-24T17:54:33Z",
       "description": "Chez Septodont, leader mondial des produits dentaires et acteur de référence en développement et fabrication pharmaceutique en sous-traitance (CDMO), nous sommes fiers d’œuvrer chaque jour pour améliorer la santé et le bien-être des patients. Présent dans plus de 120 pays, le Groupe s’appuie sur l’énergie, l’expertise et la passion de 2 600 collaborateurs. Avec 8 sites de production internationaux, Septodont allie excellence industrielle, maîtrise technologique et innovation pour répondre aux b…",
       "salary": "",
@@ -446,7 +457,7 @@
       "title": "Chargé d'affaires réglementaires & Qualité Système F/H",
       "company": "PREVOR",
       "url": "https://join.aidify.eu/jobs/charge-daffaires-reglementaires-qualite-systeme-f-h-prevor-25166/",
-      "location": "FR",
+      "location": "Valmondois (95), France",
       "date": "2026-12-24T00:00:00.000Z",
       "description": "Descriptif du poste:\nJe suis Olivier, Chef de Groupe Qualité, et je crée un nouveau poste de Chargé d'affaires réglementaires & qualité système (H/F) pour renforcer notre équipe et accompagner notre croissance. En nous rejoignant, vous contribuerez au maintien, au développement et à l'amélioration du système de management de la qualité et assurerez la conformité réglementaire des dispositifs médicaux en Europe et à l'international.\n\nVos missions principales\n\nVeille réglementaire & conformité\n• Assurer la veille réglementaire et normative sur les référentiels Dispositifs Médicaux (UE et hors UE)\n• Analyser les nouveaux textes réglementaires et normes applicables, les communiquer et piloter leur mise en oeuvre sous la supervision du Responsable Qualité\n• Superviser les activités d'enregistrement et de communication dans EUDAMED (acteurs, produits, vigilance, post-market)\nAffaires réglementaires & accès au marché\n• Soutenir les équipes commerciales dans les démarches d'accès au marché UE (post-marquage CE) et hors UE\n• Contribuer à l'adhésion du réseau de distribution aux exigences réglementaires locales\n• Participer à la rédaction et à la mise à jour des rapports de suivi après commercialisation (PSUR)\nQualité & matériovigilance\n• Suivre les tendances et événements marché et déclencher les activités de matériovigilance sous la supervision du CDG Qualité\n• Assurer les échanges avec les autorités compétentes et administrations\n• Élaborer et communiquer les indicateurs qualité système et produit\n• Réaliser les revues post-production et contribuer aux revues annuelles de direction\n• Participer à l'activité de libération des lots\n• Amélioration continue & audits\n• Rédiger, maintenir et améliorer les documents qualité du groupe\n• Proposer et mettre en oeuvre des actions d'amélioration et de digitalisation des activités\n• Participer à la gestion des audits internes\n• Réaliser des audits fournisseurs et participer aux audits distributeurs\n• Former le personnel aux méthodes qualité du groupe PREVOR\n• Habiliter le personnel de l'entreprise aux activités\n• Exercer le rôle d'ingénieur de garde auprès des utilisateurs\nProfil recherché:\nFormation :\n• Vous êtes titulaire d'un diplôme d'ingénieur, de master ou équivalent en Contrôle & Qualité Industrie de santé ou dispositifs médicaux ou en Qualité & réglementaire Industrie de santé. Une première expérience en affaires réglementaires, post-market ou matériovigilance constitue un atout favorable à la prise de poste.\nCompétences clés :\n• Maîtrise du cadre réglementaire des dispositifs médicaux : ISO 13485, RDM (UE) 2017/745, Directive 93/42/CEE, MDCG, NHA\n• Anglais courant (oral et écrit) pour la bonne compréhension écrite de documents et les échanges ponctuels\n• Bonne connaissance du système management de la qualité\n• Travailler dans le respect des procédures qualité\n• Analyser et synthétiser des textes réglementaires complexes\nSavoir-être :\n• Intégrité et respect des règles\n• Rigueur professionnelle et sens du travail en équipe\n• Esprit d'analyse et sens de la communication",
       "salary": "",
@@ -668,7 +679,7 @@
       "title": "Chargé Affaires Réglementaires CMC H/F",
       "company": "ANTENOR",
       "url": "https://fr.linkedin.com/jobs/view/charg%C3%A9-affaires%C2%A0r%C3%A9glementaires-cmc-h-f-at-antenor-4488425774",
-      "location": "FR",
+      "location": "Île-de-France (92) / Rennes (35), FR",
       "date": "2026-12-22T00:00:00.000Z",
       "description": "ANTENOR, la référence RH Santé et Sciences de la vie répond aux besoins de recrutement (par approche directe), d’évaluation et de coaching de compétences rares, expertes et managériales. Nous recherchons pour notre client, un laboratoire pharmaceutique français en pleine croissance un Chargé(e) d’Affaires Réglementaires CMC h/f .\n\nRejoignez une entreprise familiale française spécialisée dans le développement et la production de médicaments injectables, engagés dans une croissance ambitieuse, marquée par d'importants investissements industriels.\n\nVous prendrez en charge l'intégralité du cycle de vie réglementaire CMC (Modules 1, 2.3 et 3) avec une forte dimension rédactionnelle et de gestion de projet :\n\nRédaction et Soumissions : Constitution des dossiers d'AMM, variations et renouvellements pour l'Europe et le Royaume-Uni (UK).\nStratégie Produit : Évaluation des besoins réglementaires pour le développement de nouvelles spécialités injectables.\nCoordination : Lien essentiel avec les fabricants de substances actives, nos sites de production (France/Allemagne) et les Autorités de santé.\nGestion Transverse : Pilotage de projets CMC et audits de dossiers qualité (DMF/AMM).\n\nPharmacien (option industrie) et/ou Bac+5 scientifique/Master en Affaires Réglementaires, vous disposez d’une expérience minimum de 5 ans en Affaires Réglementaires CMC (Europe) et d’une expertise solide dans la rédaction des modules 3.\nL’Anglais courant est indispensable pour interagir avec des partenaires européens.\nVous êtes reconnu(e) pour votre autonomie, votre force de proposition et votre capacité à vous intégrer rapidement dans une structure à taille humaine valorisant la flexibilité.\n\nCe poste est basé en Ile de France ouest (92) ou en Bretagne en proximité de Rennes (35).\n\nMerci d’adresser votre candidature sous référence AFRCMC26 à Antenor Corinne Girard, cgirard@antenor.fr\n\nVotre candidature sera traitée en toute confidentialité. Sans réponse de notre part dans les 3 semaines qui suivent votre candidature, veuillez considérer que nous ne sommes pas en mesure d’y répondre favorablement.",
       "salary": "",
@@ -950,7 +961,7 @@
       "isPureHealth": false,
       "title": "Ingénieur(e) Affaires Réglementaires - Dispositifs Médicaux - F/H (CDI)",
       "company": "NEO2 Consultant",
-      "url": "https://www.adzuna.fr/land/ad/6005190825?se=NoauPmIA8hG9T98GgRMdPQ&utm_medium=api&utm_source=d2706a58&v=1A1024D9323BE668C24530AF8618E089CE4B116C",
+      "url": "https://www.adzuna.fr/land/ad/6005190825?se=esUPAHEA8hGQpLIsVnv1ZA&utm_medium=api&utm_source=d2706a58&v=1A1024D9323BE668C24530AF8618E089CE4B116C",
       "location": "1er Arrondissement, Paris",
       "date": "2026-12-15T17:04:07Z",
       "description": "L'ENTREPRISE Créée en 2008, NEO2 est une société de conseil et d'assistance technique, spécialisée dans les métiers de l’ingénierie de process et des infrastructures industrielles. Notre groupe compte plus de 800 collaborateurs et intervient auprès de grands comptes dans les secteurs de l’Energie, l’Environnement, la Pharmaceutique, la Santé, l'Agroalimentaire, Infrastructure / BTP, Naval, Défense, etc sur des projets industriels ou digitaux. Comment ? Nous détachons nos consultants ingénieurs,…",
@@ -1573,7 +1584,7 @@
       "title": "Responsable Adjoint Affaires Réglementaires Dispositifs Médicaux H/F ( CDI)",
       "company": "Septodont Sas",
       "url": "https://www.adzuna.fr/details/5978654561?utm_medium=api&utm_source=d2706a58",
-      "location": "France",
+      "location": "Saint-Maur-des-Fossés (94), France",
       "date": "2026-11-25T18:10:16Z",
       "description": "Chez Septodont, leader mondial des produits dentaires et acteur de référence en développement et fabrication pharmaceutique en sous-traitance (CDMO), nous sommes fiers d’œuvrer chaque jour pour améliorer la santé et le bien-être des patients. Présent dans plus de 120 pays, le Groupe s’appuie sur l’énergie, l’expertise et la passion de 2 600 collaborateurs. Avec 8 sites de production internationaux, Septodont allie excellence industrielle, maîtrise technologique et innovation pour répondre aux b…",
       "salary": "",
@@ -2158,7 +2169,7 @@
       "title": "Ingénieur Qualité Réclamation Clients (H/F)",
       "company": "EP2C",
       "url": "https://www.adzuna.fr/details/5920940144?utm_medium=api&utm_source=d2706a58",
-      "location": "France",
+      "location": "Bouches-du-Rhône, France",
       "date": "2026-10-09T18:09:05Z",
       "description": "Dans quelle structure serez-vous Ingénieur Qualité Réclamation Clients (H/F) ? Nous recherchons pour l'un de nos clients, du secteur des biotechnologies et dispositifs médicaux, un Ingénieur Qualité Réclamation Clients (H/F ), qui sera basé dans le département des Bouches-du-Rhône pour une mission de prestation de 3 mois, renouvelable. Contexte du poste Dans le cadre d’un renfort d'équipe, l'Ingénieur Qualité Réclamation Clients apporte un support opérationnel et un leadership clé dans la prise…",
       "salary": "",
