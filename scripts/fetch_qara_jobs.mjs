@@ -1,4 +1,4 @@
-// scripts/fetch_qara_jobs.mjs (v2.2 — raffinements post run 2026-12-25 02:19 UTC)
+// scripts/fetch_qara_jobs.mjs (v2.4 — +17 sources FR MedTech/Pharma/CRO & Talent-Soft RSS)
 // Collecteur QARA / Dispositifs Médicaux pour QARAJob Live (GitHub Actions)
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -7,13 +7,15 @@ const TIMEOUT_MS = 15000;
 const MAX_DESC = 6000;
 
 // ---------------------------------------------------------------------------
-// LISTE DES ENTREPRISES & ATS
+// LISTE DES ENTREPRISES & ATS (v2.4 : France Travail v2 retiré)
 // ---------------------------------------------------------------------------
 const SMARTRECRUITERS = [
   'Eurofins', 'Nemera', 'AdvancedMedicalSolutions1', 'URGO1',
   'Santen', 'Ergomed', 'EVERSANA1', 'Lonza', 'FusionConsulting',
   'PhoenixOCP', 'Vetoquinol', 'AbbVie', 'ABL2',
-  'GroupeHospitalierParisSaintJoseph', 'ALTEN', 'SGS'
+  'GroupeHospitalierParisSaintJoseph', 'ALTEN', 'SGS',
+  // Nouveaux v2.4 (IDF / France)
+  'BIOGARAN', 'QIMA'
 ];
 
 const ASHBY = [
@@ -23,39 +25,71 @@ const ASHBY = [
 ];
 
 // Greenhouse héberge aussi les boards EU (job-boards.eu.greenhouse.io) sur boards-api.greenhouse.io
-// ("syntetica" retiré : recyclage nylon / chimie verte, hors santé)
 const GREENHOUSE = [
   'ketryx', 'heartflowinc', 'pulsebiosciences', 'natera',
   'iovancebiotherapeutics', 'veracyte', 'telixus',
   'inspiremedicalsystemsinc', 'lightforceorthodontics', 'personalisinc',
   'mirumpharmaceuticals', 'alnylampharmaceuticals', 'anteristech', 'kailera',
-  'ogt', 'aoporphanpharmaceuticalsgmbh', 'clinchoice'
+  'ogt', 'aoporphanpharmaceuticalsgmbh', 'clinchoice',
+  // Nouveau v2.4 (CRO avec poste Regulatory & Start Up France)
+  'pfm'
 ];
 
-const RECRUITEE = ['juvisepharmaceuticals', 'mediantechnologies', 'rhpartners'];
+const RECRUITEE = [
+  'juvisepharmaceuticals', 'mediantechnologies', 'rhpartners',
+  // Nouveau v2.4 (Neolys Diagnostics — diagnostic in vitro)
+  'alaragroup'
+];
 
-// ATS bloqués par CORS côté navigateur (débloqués par GitHub Actions)
-const WORKABLE = ['withings'];
+// Workable (v3 list + v2 full description, avec repli v1 widget)
+const WORKABLE = [
+  'withings',
+  // Nouveaux v2.4 (Boulogne 92, Clichy 92, Paris 75)
+  'excelya', 'corwave-1', 'robeaute'
+];
+
+// Flux RSS Teamtailor
 const TEAMTAILOR_RSS = [
-  { company: 'Ividata Life Sciences', url: 'https://recrutement.ividata.com/jobs.rss' },
-  { company: 'Implicity', url: 'https://implicity.teamtailor.com/jobs.rss' },
-  { company: 'PolyPeptide', url: 'https://careers.polypeptide.com/jobs.rss' }
+  { company: 'Ividata Life Sciences', url: 'https://recrutement.ividata.com/jobs.rss', isPureHealth: true },
+  { company: 'Implicity', url: 'https://implicity.teamtailor.com/jobs.rss', isPureHealth: true },
+  { company: 'PolyPeptide', url: 'https://careers.polypeptide.com/jobs.rss', isPureHealth: true },
+  // Nouveaux v2.4 (Paris MedTech + ISO 13485 FR)
+  { company: 'Damae Medical', url: 'https://damaemedical.teamtailor.com/jobs.rss', isPureHealth: true },
+  { company: 'BIOSerenity', url: 'https://careers.bioserenity.com/jobs.rss', fallbackUrl: 'https://bioserenity-1743515112.teamtailor.com/jobs.rss', isPureHealth: true },
+  { company: 'IMSM', url: 'https://imsm.teamtailor.com/jobs.rss', isPureHealth: false }
 ];
+
+// Nouveaux flux RSS gratuits Talent-Soft (grands acteurs santé / DM / biologie FR)
+const TALENTSOFT_RSS = [
+  { company: 'Macopharma', host: 'macopharma-career.talent-soft.com', defaultLoc: 'Mouvaux (59), France', isPureHealth: true },
+  { company: 'Vygon', host: 'vygon-career.talent-soft.com', defaultLoc: 'Écouen (95), France', isPureHealth: true },
+  { company: 'UNICANCER', host: 'centres-unicancer-recrutement.talent-soft.com', defaultLoc: 'France', isPureHealth: false },
+  { company: 'Gustave Roussy', host: 'gustaveroussy-career.talent-soft.com', defaultLoc: 'Villejuif (94), France', isPureHealth: false },
+  { company: 'EFS', host: 'efs-recrute.talent-soft.com', defaultLoc: 'France', isPureHealth: false },
+  { company: 'Cerba HealthCare', host: 'cerbahealthcare-employee.talent-soft.com', defaultLoc: 'Issy-les-Moulineaux (92), France', isPureHealth: false },
+  { company: 'Institut Pasteur', host: 'institutpasteur-recrute.talent-soft.com', defaultLoc: 'Paris 15e (75), France', isPureHealth: false }
+];
+
 const BREEZY = ['upsa'];
-const PERSONIO = ['floy', 'vivira'];
+const PERSONIO = [
+  'floy', 'vivira',
+  // Nouveau v2.4 (MedTech remote FR/EU)
+  'dornier-medtech'
+];
 const PINPOINT = ['advitaortho'];
 
-// Rotation JSearch : 1 seule requête par run (6 runs/jour = max 186 req/mois < 200)
+// Rotation JSearch : 1 seule requête par run (6 runs/jour = ~180 req/mois < 200)
 const JSEARCH_QUERIES = [
   'affaires reglementaires dispositifs medicaux France',
   'QARA ISO 13485 qualite France',
-  'ingenieur qualite sante materiovigilance France'
+  'ingenieur qualite sante materiovigilance France',
+  'charge affaires reglementaires qualite dispositifs medicaux CDI CDD France'
 ];
 const JSEARCH_CACHE_MAX_AGE_MS = 14 * 24 * 60 * 60 * 1000;
 
 // Entreprises multi-secteurs / non exclusivement MedTech-Pharma
 const GENERALIST_SLUGS = new Set([
-  'alten', 'sgs', 'rhpartners', 'fusionconsulting', 'doctolib', 'sunday-natural', 'eurofins'
+  'alten', 'sgs', 'rhpartners', 'fusionconsulting', 'doctolib', 'sunday-natural', 'eurofins', 'qima'
 ]);
 
 // Aligné sur BLACKLIST_DOMAINS de qarajob-live.html
@@ -63,8 +97,8 @@ const BLACKLIST_DOMAINS = ['jobleads', 'jobgether', 'jooble', 'talent.com', 'tra
 
 const SOURCE_PRIORITY = {
   SmartRecruiters: 100, Ashby: 100, Greenhouse: 100, 'Greenhouse EU': 100,
-  Recruitee: 100, Workable: 95, Teamtailor: 95, 'Breezy HR': 95,
-  Personio: 95, Pinpoint: 95, 'France Travail': 88, APEC: 80,
+  Recruitee: 100, Workable: 96, Teamtailor: 95, 'Breezy HR': 95,
+  Personio: 95, Pinpoint: 95, 'Talent-Soft': 92, APEC: 80,
   LinkedIn: 76, WTTJ: 76, Hellowork: 72, Kelly: 70, Indeed: 68,
   'Adzuna FR': 62, JSearch: 60, 'The Muse': 45, Arbeitnow: 45,
   Remotive: 40, Jobicy: 38, Himalayas: 35
@@ -78,7 +112,7 @@ const NAMED_ENTITIES = {
 };
 
 // ---------------------------------------------------------------------------
-// UTILITAIRES & DÉCODAGE HTML MULTI-PASSES (&#xa0;, &amp;, &mdash;, etc.)
+// UTILITAIRES & DÉCODAGE HTML MULTI-PASSES
 // ---------------------------------------------------------------------------
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -127,7 +161,10 @@ function cleanInline(str) {
 }
 
 function cleanTitle(str) {
-  return cleanInline(str).replace(/^(?:nos\s+super\s+offres|offre\s+d['’]emploi)\s*[|•:\-]+\s*/i, '').trim();
+  return cleanInline(str)
+    .replace(/^(?:nos\s+super\s+offres|offre\s+d['’]emploi)\s*[|•:\-]+\s*/i, '')
+    .replace(/^(?:20\d{2}-[a-z0-9-]{3,12}|r[eé]f\.?\s*:?\s*[a-z0-9-]{3,14})\s*[-–:|]\s*/i, '')
+    .trim();
 }
 
 function isBlacklistedUrl(url) {
@@ -163,7 +200,7 @@ async function fetchWithTimeout(url, opts = {}, timeoutMs = TIMEOUT_MS) {
     return await fetch(url, {
       ...opts,
       signal: ctrl.signal,
-      headers: { 'User-Agent': 'QARAJob-Radar/2.2', ...(opts.headers || {}) }
+      headers: { 'User-Agent': 'QARAJob-Radar/2.4', ...(opts.headers || {}) }
     });
   } finally {
     clearTimeout(timer);
@@ -176,6 +213,17 @@ async function getJson(url, opts = {}) {
   return await res.json();
 }
 
+async function postJson(url, body, opts = {}) {
+  const res = await fetchWithTimeout(url, {
+    method: 'POST',
+    body: JSON.stringify(body),
+    ...opts,
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json', ...(opts.headers || {}) }
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return await res.json();
+}
+
 async function getText(url, opts = {}) {
   const res = await fetchWithTimeout(url, opts);
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -183,7 +231,7 @@ async function getText(url, opts = {}) {
 }
 
 // ---------------------------------------------------------------------------
-// FILTRE MÉTIER QARA v2.2 (SYNCHRONISÉ AVEC qarajob-live.html v12.1 + GTM Veeva)
+// FILTRE MÉTIER QARA v2.4
 // ---------------------------------------------------------------------------
 function isValidQara(title, desc, isPureHealth = false) {
   const rawTitle = cleanTitle(title);
@@ -191,23 +239,20 @@ function isValidQara(title, desc, isPureHealth = false) {
   const tNorm = norm(rawTitle);
   const fullNorm = `${tNorm} ${norm(rawDesc)}`;
 
-  // HAS / ANSM / EMA testés sensibles à la casse pour éviter le verbe anglais "has"
   const healthRe = /\b(iso[\s-]*13485|iso[\s-]*14971|iso[\s-]*15189|iso[\s-]*15223|iso[\s-]*10993|iso[\s\/a-z-]*17025|2017\/745|2017\/746|eu[\s-]*mdr|ivdr|dispositifs?\s+medicau[x]?|medical\s+devices?|medtech|marquage\s+ce|ce\s+mark|organisme\s+notifie|notified\s+body|gmed|ennov|samd|iec[\s-]*62304|materiovigilance|pharmacovigilance|pmcf|psur|dhf|dmr|dhr|eudamed|prrc|pcvr|fda\b|510\s*\(?k\)?|21\s*cfr|qara|ra\/qa|qa\/ra|gmp\b|bpf\b|bpl\b|bpd\b|gxp\b|gvp\b|glp\b|gcp\b|pharma(?:ceutique|ceutical)?|biotech|sante|healthcare|life\s+sciences?|sciences?\s+de\s+la\s+vie|hopital|hospital|clinique|clinical|laboratoire|biologie\s+medicale|diagnostic|biomedical|sterilisation|biocompatibilite|haute\s+autorite\s+de\s+sante)\b/i;
   const agencyAcronymRe = /\b(ANSM|HAS|EMA)\b/;
   const hasHealth = healthRe.test(fullNorm) || agencyAcronymRe.test(`${rawTitle} ${rawDesc}`);
 
-  // 1. Exclusions absolues dans le TITRE (y compris entreprises santé)
-  const hardExcludeTitle = /\b(java|javascript|typescript|python|golang|rust|c\+\+|c#|dotnet|\.net|ruby|php|swift|kotlin|scala|react|angular|vue|node\.?js|frontend|front[\s-]*end|backend|back[\s-]*end|full[\s-]*stack|fullstack|software\s+(?:engineer|developer|architect|dev)|developpeur|developer|devops|sre|site\s+reliability|cloud\s+(?:engineer|architect)|data\s+engineer|data\s+scientist|machine\s+learning|ml\s+engineer|ai\s+engineer|qa\s+automation|test\s+automation|automation\s+qa|sdet|mobile\s+(?:engineer|developer)|ios|android|embedded\s+software|firmware|cybersecurity|soc\s+analyst|threat\s+detection|managed\s+detection|sales|account\s+executive|business\s+development|bdr|sdr|marketing|recruiter|talent\s+acquisition|human\s+resources|hr\s+business\s+partner|hrbp|\bhr\b|\brh\b|comptable|accountant|controller|finance|financial|legal\s+counsel|compliance\s+counsel|legal\s+technology|juriste|paralegal|privacy\s+compliance|data\s+privacy|ethics\s*(?:&|and|,)\s*compliance|it\s*-\s*ethics|mobility\s+and\s+compliance|security\s*&\s*compliance|member\s+experience|member\s+care|customer\s+success|customer\s+support|call\s+center|cx\s+lead|proposals?\s+manager|product\s+designer|ux|ui\s+designer|graphic\s+designer|chef\s+de\s+projet\s+it|scrum\s+master|product\s+owner|it\s+support|helpdesk|sysadmin|network\s+engineer|chantier|batiment|genie\s+civil|ferroviaire|aeronautique|automobile|nucleaire|soudage|chaudronnerie|agroalimentaire|food\s+(?:store|safety|supplements?|testing|hygiene)|hygiene\s+alimentaire|gms\b|cosmetics?|complements?\s+alimentaires?|pet\s+(?:food|nutrition)|environment(?:al)?\s+(?:testing|quality)|audit\s+methodology|haccp|linguistic|localization|translation|traducteur|game\s+qa|assurance\s+credit|aml\b|kyc\b|tax\s+compliance|anti[\s-]*fraud|anti[\s-]*corruption|privacy\s+counsel|dpo\b)\b/i;
+  const hardExcludeTitle = /\b(java|javascript|typescript|python|golang|rust|c\+\+|c#|dotnet|\.net|ruby|php|swift|kotlin|scala|react|angular|vue|node\.?js|frontend|front[\s-]*end|backend|back[\s-]*end|full[\s-]*stack|fullstack|software\s+(?:engineer|developer|architect|dev)|developpeur|developer|devops|sre|site\s+reliability|cloud\s+(?:engineer|architect)|data\s+engineer|data\s+scientist|machine\s+learning|ml\s+engineer|ai\s+engineer|qa\s+automation|test\s+automation|automation\s+qa|sdet|mobile\s+(?:engineer|developer)|ios|android|embedded\s+software|firmware|cybersecurity|soc\s+analyst|threat\s+detection|managed\s+detection|sales|account\s+executive|business\s+development|bdr|sdr|marketing|recruiter|talent\s+acquisition|human\s+resources|hr\s+business\s+partner|hrbp|\bhr\b|\brh\b|comptable|accountant|controller|finance|financial|legal\s+counsel|compliance\s+counsel|legal\s+technology|juriste|paralegal|privacy\s+compliance|data\s+privacy|ethics\s*(?:&|and|,)\s*compliance|it\s*-\s*ethics|mobility\s+and\s+compliance|security\s*&\s*compliance|member\s+experience|member\s+care|customer\s+success|customer\s+support|call\s+center|cx\s+lead|proposals?\s+manager|product\s+designer|ux|ui\s+designer|graphic\s+designer|chef\s+de\s+projet\s+it|scrum\s+master|product\s+owner|it\s+support|helpdesk|sysadmin|network\s+engineer|chantier|batiment|genie\s+civil|ferroviaire|aeronautique|automobile|nucleaire|soudage|chaudronnerie|agroalimentaire|food\s+(?:store|safety|supplements?|testing|hygiene)|hygiene\s+alimentaire|gms\b|cosmetics?|complements?\s+alimentaires?|pet\s+(?:food|nutrition)|environment(?:al)?\s+(?:testing|quality)|audit\s+methodology|haccp|linguistic|localization|translation|traducteur|game\s+qa|assurance\s+credit|aml\b|kyc\b|tax\s+compliance|anti[\s-]*fraud|anti[\s-]*corruption|privacy\s+counsel|dpo\b|infirmier|medecin\b|aide[\s-]*soignant|secretaire\s+medical|manipulateur|brancardier)\b/i;
   if (hardExcludeTitle.test(tNorm)) return false;
 
-  // 2. Divisions / contextes hors MedTech-Pharma (y compris GTM/ventes SaaS type Veeva Strategy)
-  const hardDivisionRe = /\b(eurofins\s+hygiene\s+alimentaire|eurofins\s+analyses\s+alimentaires|eurofins\s+environment\s+testing|eurofins\s+usa\s+food\s+testing|eurofins\s+cosmetics|division\s+alimentaire\s+france|animal\s+legal\s+defense\s+fund|pet\s+nutrition\s+care|zesty\s+paws|food\s+supplements?\s+(?:development|products?|portfolio)|global\s+cosmetic\s+regulations|cosmetics,\s*personal\s+care|contact\s+centre\s+or\s+member\s+support|nylon\s+recycling|decarbonising\s+the\s+textile|big\s+four\s+audit|financial\s+statements|sapin\s+ii|anti[\s-]*corruption|hcc\s+officer|foreign\s+corrupt\s+practices|payment\s+institution|acpr\b|amlo\b|mifid|basel\s+iii|crypto|blockchain|support\s+to\s+sales\s+teams\s+driving\s+new\s+opportunities|adoption\s+of\s+veeva['’]?s\s+regulatory\s+products)\b/i;
+  const hardDivisionRe = /\b(eurofins\s+hygiene\s+alimentaire|eurofins\s+analyses\s+alimentaires|eurofins\s+environment\s+testing|eurofins\s+usa\s+food\s+testing|eurofins\s+cosmetics|division\s+alimentaire\s+france|animal\s+legal\s+defense\s+fund|pet\s+nutrition\s+care|zesty\s+paws|food\s+supplements?\s+(?:development|products?|portfolio)|relevant\s+food\s+supplements|global\s+cosmetic\s+regulations|cosmetics\s*[,\/]\s*personal\s+care|sexual\s+wellbeing|sex\s+toys?|intimate\s+accessories|personal\s+lubricants|contact\s+centre\s+or\s+member\s+support|nylon\s+recycling|decarbonising\s+the\s+textile|big\s+four\s+audit|financial\s+statements|sapin\s+ii|anti[\s-]*corruption|hcc\s+officer|foreign\s+corrupt\s+practices|payment\s+institution|acpr\b|amlo\b|mifid|basel\s+iii|crypto|blockchain|support\s+to\s+sales\s+teams\s+driving\s+new\s+opportunities|adoption\s+of\s+veeva['’]?s\s+regulatory\s+products|textile\s+testing|consumer\s+goods\s+inspection)\b/i;
   if (hardDivisionRe.test(fullNorm)) return false;
 
   const softHybrid = /\b(qhse|qse|hse|ehs|hygiene\s+securite|environnement|securite\s+incendie|data\s+analyst)\b/i;
   if (softHybrid.test(tNorm) && !hasHealth) return false;
 
-  const qaraTitle = /\b(qara|ra\/qa|qa\/ra|qualite|quality|reglementaire|regulatory|metrologie|metrology|smq|qms|iso[\s-]*13485|iso[\s-]*9001|iso[\s-]*14971|iso[\s-]*15189|iso[\s-]*15223|iso[\s-]*10993|iso[\s-]*17025|mdr|ivdr|materiovigilance|pharmacovigilance|vigilance|post[\s-]*market|\bpms\b|pmcf|marquage\s+ce|ce\s+mark|affaires?\s+cliniques?|clinical\s+affairs?|affaires?\s+pharmaceutiques?|clinical\s+evaluation|evaluation\s+clinique|\bcer\b|medical\s+writer|redacteur\s+medical|documentation\s+technique|technical\s+documentation|technical\s+file|dossier\s+technique|gestion\s+des\s+risques?|risk\s+management|etiquetage|labelling|labeling|\budi\b|eudamed|\bprrc\b|\bpcvr\b|\bcmc\b|samd|iec[\s-]*62304|validation\s+(?:engineer|specialist|ingenieur|de\s+procedes?)|qualification|audit(?:eur|or)?|compliance|conformite|\bcapa\b|non[\s-]*conformite|dispositifs?\s+medicau[x]?|medical\s+device|biomedical|biocompatibilite|sterilisation|sterilization|gxp|gvp|gmp|bpf|bpl|bpd|glp|gcp|batch\s+release|liberation\s+de\s+lots?|document\s+control|controle\s+documentaire|controle\s+qualite|quality\s+control)\b/i;
+  const qaraTitle = /\b(qara|ra\/qa|qa\/ra|qualite|quality|reglementaire|regulatory|metrologie|metrology|smq|qms|iso[\s-]*13485|iso[\s-]*9001|iso[\s-]*14971|iso[\s-]*15189|iso[\s-]*15223|iso[\s-]*10993|iso[\s-]*17025|mdr|ivdr|materiovigilance|pharmacovigilance|vigilance|post[\s-]*market|\bpms\b|pmcf|marquage\s+ce|ce\s+mark|affaires?\s+cliniques?|clinical\s+affairs?|affaires?\s+pharmaceutiques?|clinical\s+evaluation|evaluation\s+clinique|\bcer\b|medical\s+writer|redacteur\s+medical|documentation\s+technique|technical\s+documentation|technical\s+file|dossier\s+technique|gestion\s+des\s+risques?|risk\s+management|etiquetage|labelling|labeling|\budi\b|eudamed|\bprrc\b|\bpcvr\b|\bcmc\b|samd|iec[\s-]*62304|validation\s+(?:engineer|specialist|ingenieur|de\s+procedes?)|qualification|audit(?:eur|or)?|compliance|conformite|\bcapa\b|non[\s-]*conformite|dispositifs?\s+medicau[x]?|medical\s+device|biomedical\s+(?:quality|regulatory|compliance|safety)|(?:qualite|quality|reglementaire|regulatory|compliance|conformite)\s+biomedical[e]?|biocompatibilite|sterilisation|sterilization|gxp|gvp|gmp|bpf|bpl|bpd|glp|gcp|batch\s+release|liberation\s+de\s+lots?|document\s+control|controle\s+documentaire|controle\s+qualite|quality\s+control)\b/i;
   if (!qaraTitle.test(tNorm)) return false;
 
   const nonHealthSector = /\b(managed\s+detection|threat\s+hunting|siem|edr|xdr|ransomware|aml\b|kyc\b|anti[\s-]*money\s+laundering|sox\s+compliance|gdpr\s+dpo|tax\s+compliance|financial\s+audit|fintech|banking|banque|insurance\s+underwriting|batiment|btp|genie\s+civil|construction\s+site|chantier|ferroviaire|railway|aeronautique|aerospace|aviation|automobile|automotive|iatf[\s-]*16949|en[\s-]*9100|as[\s-]*9100|nucleaire|nuclear|oil\s*&\s*gas|petrole|agroalimentaire|food\s+industry|ifs\s+food|brcgs|iso[\s-]*22000|iso[\s-]*14001|iso[\s-]*45001|soudage|welding|chaudronnerie|linguistic\s+qa|localization\s+qa|call\s+center|customer\s+service\s+qa)\b/i;
@@ -227,91 +272,87 @@ function isValidQara(title, desc, isPureHealth = false) {
 }
 
 // ---------------------------------------------------------------------------
-// 1. FRANCE TRAVAIL OFFRES D'EMPLOI v2 (OAuth2 + pagination)
+// 1. NOUVEAU CONNECTEUR : TALENT-SOFT RSS (Grands acteurs FR sans clé API)
 // ---------------------------------------------------------------------------
-async function fetchFranceTravail() {
-  const clientId = process.env.FRANCE_TRAVAIL_CLIENT_ID;
-  const clientSecret = process.env.FRANCE_TRAVAIL_CLIENT_SECRET;
-  if (!clientId || !clientSecret) return { skipped: true, items: [] };
-
-  const tokenRes = await fetchWithTimeout(
-    'https://entreprise.francetravail.fr/connexion/oauth2/access_token?realm=/partenaire',
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams({
-        grant_type: 'client_credentials',
-        client_id: clientId,
-        client_secret: clientSecret,
-        scope: 'api_offresdemploiv2 o2dsoffre'
-      })
-    }
-  );
-  if (!tokenRes.ok) throw new Error(`FT Auth HTTP ${tokenRes.status}`);
-  const { access_token: token } = await tokenRes.json();
-
-  const keywords = [
-    'affaires reglementaires',
-    'dispositifs medicaux qualite',
-    'ISO 13485',
-    'QARA',
-    'materiovigilance',
-    'qualite sante',
-    'metrologie laboratoire'
-  ];
-  const contracts = ['CDI', 'CDD', 'MIS'];
-  const out = [];
-  const seen = new Set();
-
-  for (const kw of keywords) {
-    for (const tc of contracts) {
-      for (const range of ['0-149', '150-299']) {
-        const url = `https://api.francetravail.io/partenaire/offresdemploi/v2/offres/search?motsCles=${encodeURIComponent(kw)}&typeContrat=${tc}&range=${range}`;
-        try {
-          const res = await fetchWithTimeout(url, {
-            headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' }
-          });
-          if (res.status === 204) break;
-          if (!res.ok && res.status !== 206) break;
-          const data = await res.json();
-          const list = data.resultats || [];
-          for (const o of list) {
-            if (seen.has(o.id) || o.alternance) continue;
-            seen.add(o.id);
-            const urlOffre = o.origineOffre?.urlOrigine || `https://candidat.francetravail.fr/offres/recherche/detail/${o.id}`;
-            const partName = o.origineOffre?.partenaires?.[0]?.nom || '';
-            const sourceLabel = /apec/i.test(partName) ? 'APEC' : 'France Travail';
-            out.push({
-              sourceLabel,
-              isPureHealth: false,
-              title: cleanTitle(o.intitule),
-              company: cleanInline(o.entreprise?.nom || 'Entreprise confidentielle'),
-              url: urlOffre,
-              location: cleanInline(o.lieuTravail?.libelle || 'France'),
-              date: o.dateCreation || o.dateActualisation,
-              updatedAt: o.dateActualisation || null,
-              description: stripHtml(`${o.description || ''}\n${o.experienceLibelle || ''}`),
-              salary: o.salaire?.libelle || '',
-              explicitContract: tc === 'MIS' ? 'interim' : tc
-            });
-          }
-          if (list.length < 150) break;
-        } catch (e) {
-          console.warn(`[FT] ${kw}/${tc}/${range}:`, e.message);
-          break;
-        }
-        await sleep(200);
-      }
-      await sleep(160);
+function extractTalentSoftLocation(title, desc, defaultLoc) {
+  const lieuMatch = String(desc || '').match(/(?:lieu(?:\s+de\s+travail)?|localisation)\s*:\s*([^<\n|;•]{2,56})/i);
+  if (lieuMatch) {
+    const city = cleanInline(lieuMatch[1]);
+    if (city && !/^france$/i.test(city)) {
+      return /\b(france|fr)\b/i.test(city) ? city : `${city}, France`;
     }
   }
-  return { skipped: false, items: out };
+  const parenRe = /\(([A-ZÀ-Ÿ][A-Za-zÀ-ÿ0-9\s'\-]{2,34})\)/g;
+  const ignoreRe = /^(?:h\/f|f\/h|f\/h\/x|h\/f\/x|cdi|cdd|stage|alternance|interim|\d+\s*mois|temps\s+plein|full[\s-]*time|hybride|remote)$/i;
+  let pm;
+  while ((pm = parenRe.exec(String(title || ''))) !== null) {
+    const candidate = cleanInline(pm[1]);
+    if (!ignoreRe.test(candidate) && candidate.length >= 3) {
+      return /\b(france|fr)\b/i.test(candidate) ? candidate : `${candidate}, France`;
+    }
+  }
+  return defaultLoc || 'France';
+}
+
+async function fetchTalentSoftRss({ company, host, defaultLoc, isPureHealth = false }) {
+  const urls = [
+    `https://${host}/handlers/offerRss.ashx?LCID=1036`,
+    `https://${host}/handlers/offerRss.ashx`
+  ];
+  let xml = '';
+  let lastErr = null;
+  for (const u of urls) {
+    try {
+      const txt = await getText(u, { headers: { Accept: 'application/rss+xml, application/xml, text/xml, */*' } });
+      if (/<item\b/i.test(txt) || /<channel\b/i.test(txt)) {
+        xml = txt;
+        break;
+      }
+      lastErr = new Error('Flux non-RSS');
+    } catch (e) {
+      lastErr = e;
+    }
+  }
+  if (!xml) throw lastErr || new Error('RSS Talent-Soft inaccessible');
+
+  const items = [];
+  const itemRe = /<item\b[^>]*>([\s\S]*?)<\/item>/gi;
+  let m;
+  while ((m = itemRe.exec(xml)) !== null) {
+    const block = m[1];
+    const rawTag = (tag) => {
+      const r = block.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)<\\/${tag}>`, 'i'));
+      return r ? r[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').trim() : '';
+    };
+    const title = cleanTitle(rawTag('title'));
+    const link = decodeEntities(rawTag('link')).trim();
+    const pubDate = rawTag('pubDate') || rawTag('dc:date') || rawTag('a10:updated') || '';
+    const cats = [...block.matchAll(/<category[^>]*>([\s\S]*?)<\/category>/gi)]
+      .map((c) => cleanInline(c[1]))
+      .filter(Boolean)
+      .join(' • ');
+    const descRaw = stripHtml(rawTag('description'));
+    const fullDesc = cats ? `${cats}\n${descRaw}` : descRaw;
+    const location = extractTalentSoftLocation(title, descRaw, defaultLoc);
+
+    items.push({
+      sourceLabel: 'Talent-Soft',
+      isPureHealth,
+      title,
+      company,
+      url: link,
+      location,
+      date: pubDate || null,
+      description: fullDesc
+    });
+  }
+  return items;
 }
 
 // ---------------------------------------------------------------------------
-// 2. ATS BLOQUÉS PAR CORS (Workable, Teamtailor, Breezy, Personio, Pinpoint)
+// 2. ATS BLOQUÉS PAR CORS (Workable v3/v2, Teamtailor, Breezy, Personio, Pinpoint)
 // ---------------------------------------------------------------------------
-function parseTeamtailorRss(xml, fallbackCompany) {
+function parseTeamtailorRss(xml, fallbackCompany, isPureHealth = true) {
   const items = [];
   const itemRe = /<item>([\s\S]*?)<\/item>/gi;
   let m;
@@ -344,7 +385,7 @@ function parseTeamtailorRss(xml, fallbackCompany) {
 
     items.push({
       sourceLabel: 'Teamtailor',
-      isPureHealth: true,
+      isPureHealth,
       title,
       company,
       url: link,
@@ -358,19 +399,92 @@ function parseTeamtailorRss(xml, fallbackCompany) {
 }
 
 async function fetchWorkable(slug) {
-  const d = await getJson(`https://apply.workable.com/api/v1/widget/accounts/${encodeURIComponent(slug)}`);
-  return (d.jobs || []).map((j) => ({
-    sourceLabel: 'Workable', isPureHealth: true,
-    title: cleanTitle(j.title), company: cleanInline(d.name || cap(slug)), url: j.url,
-    location: [j.city, j.country].filter(Boolean).join(', ') || (j.telecommuting ? 'Remote' : ''),
-    date: j.published_on, description: stripHtml(`${j.title} ${j.department || ''}`),
-    explicitWorkMode: j.telecommuting ? 'remote' : ''
-  }));
+  const companyLabel = cap(slug).replace(/\s+1$/, '');
+  const mapWorkplace = (wp, isRem) => {
+    const w = norm(wp);
+    if (w === 'remote') return 'remote';
+    if (w === 'hybrid') return 'hybrid';
+    if (w === 'on_site' || w === 'onsite') return 'onsite';
+    return isRem ? 'remote' : '';
+  };
+
+  try {
+    const allResults = [];
+    let token = undefined;
+    for (let page = 0; page < 5; page++) {
+      const payload = { query: '', location: [], department: [], worktype: [], remote: [] };
+      if (token) payload.token = token;
+      const d = await postJson(`https://apply.workable.com/api/v3/accounts/${encodeURIComponent(slug)}/jobs`, payload);
+      const rows = Array.isArray(d.results) ? d.results : [];
+      allResults.push(...rows);
+      if (!d.nextPage || rows.length === 0) break;
+      token = d.nextPage;
+      await sleep(120);
+    }
+
+    const out = [];
+    let detailedCount = 0;
+    for (const j of allResults) {
+      const title = cleanTitle(j.title);
+      const dept = Array.isArray(j.department) ? j.department.join(' ') : String(j.department || '');
+      if (!isValidQara(title, `${title} ${dept}`, true)) continue;
+
+      const locObj = j.location || (Array.isArray(j.locations) ? j.locations[0] : null) || {};
+      let loc = [locObj.city, locObj.region, locObj.countryName || locObj.country].filter(Boolean).join(', ');
+      if (!loc) loc = j.remote ? 'Remote' : 'France';
+
+      let desc = stripHtml(`${title} ${dept} ${loc}`);
+      let explicitContract = '';
+      if (j.shortcode && detailedCount < 25) {
+        try {
+          const det = await getJson(`https://apply.workable.com/api/v2/accounts/${encodeURIComponent(slug)}/jobs/${encodeURIComponent(j.shortcode)}`);
+          desc = stripHtml([det.description, det.requirements, det.benefits].filter(Boolean).join('\n\n')) || desc;
+          explicitContract = det.type || '';
+          detailedCount++;
+          await sleep(90);
+        } catch {}
+      }
+
+      const jobUrl = j.shortcode
+        ? `https://apply.workable.com/${encodeURIComponent(slug)}/j/${j.shortcode}/`
+        : (j.url || '');
+
+      out.push({
+        sourceLabel: 'Workable',
+        isPureHealth: true,
+        title,
+        company: companyLabel,
+        url: jobUrl,
+        location: cleanInline(loc),
+        date: j.published || j.published_on || null,
+        description: desc,
+        explicitWorkMode: mapWorkplace(j.workplace, Boolean(j.remote)),
+        explicitContract
+      });
+    }
+    return out;
+  } catch {
+    // Repli v1 widget si v3 indisponible
+    const d = await getJson(`https://apply.workable.com/api/v1/widget/accounts/${encodeURIComponent(slug)}`);
+    return (d.jobs || []).map((j) => ({
+      sourceLabel: 'Workable', isPureHealth: true,
+      title: cleanTitle(j.title), company: cleanInline(d.name || companyLabel), url: j.url,
+      location: [j.city, j.country].filter(Boolean).join(', ') || (j.telecommuting ? 'Remote' : ''),
+      date: j.published_on, description: stripHtml(`${j.title} ${j.department || ''}`),
+      explicitWorkMode: j.telecommuting ? 'remote' : ''
+    }));
+  }
 }
 
-async function fetchTeamtailor({ company, url }) {
-  const xml = await getText(url);
-  return parseTeamtailorRss(xml, company);
+async function fetchTeamtailor({ company, url, fallbackUrl, isPureHealth = true }) {
+  try {
+    const xml = await getText(url);
+    return parseTeamtailorRss(xml, company, isPureHealth);
+  } catch (err) {
+    if (!fallbackUrl) throw err;
+    const xml = await getText(fallbackUrl);
+    return parseTeamtailorRss(xml, company, isPureHealth);
+  }
 }
 
 async function fetchBreezy(slug) {
@@ -480,7 +594,7 @@ async function fetchGreenhouse(slug) {
   const d = await getJson(`https://boards-api.greenhouse.io/v1/boards/${encodeURIComponent(slug)}/jobs?content=true`);
   return (d.jobs || []).map((j) => ({
     sourceLabel: 'Greenhouse', isPureHealth: true,
-    title: cleanTitle(j.title), company: cap(slug), url: j.absolute_url,
+    title: cleanTitle(j.title), company: slug === 'pfm' ? 'Precision for Medicine' : cap(slug), url: j.absolute_url,
     location: cleanInline(j.location?.name || ''), date: j.first_published || j.updated_at,
     updatedAt: j.updated_at || null, description: stripHtml(j.content || '')
   }));
@@ -528,18 +642,32 @@ async function fetchTheMuse() {
   return out;
 }
 
+function enrichArbeitnowLocation(loc, url, desc) {
+  const base = cleanInline(loc || 'Europe');
+  const lNorm = norm(base);
+  const dNorm = norm(String(desc || '').slice(0, 1400));
+  if (/arbeitnow\.co\.uk/i.test(url) && !/\b(uk|united\s+kingdom|england|scotland|wales|london)\b/.test(lNorm)) {
+    return `${base}, UK`;
+  }
+  if (/arbeitnow\.nl/i.test(url) && lNorm === 'europe' && /\bnetherlands[\s-]*based\b/.test(dNorm)) {
+    return 'Netherlands (Remote EU)';
+  }
+  return base;
+}
+
 async function fetchArbeitnow() {
   const out = [];
   for (const p of [1, 2, 3]) {
     try {
       const d = await getJson(`https://www.arbeitnow.com/api/job-board-api?page=${p}`);
       for (const j of d.data || []) {
+        const desc = stripHtml(`${j.description || ''} ${(j.tags || []).join(' ')}`);
         out.push({
           sourceLabel: 'Arbeitnow', isPureHealth: false,
           title: cleanTitle(j.title), company: cleanInline(j.company_name), url: j.url,
-          location: cleanInline(j.location || (j.remote ? 'Remote Europe' : 'Europe')),
+          location: enrichArbeitnowLocation(j.location || (j.remote ? 'Remote Europe' : 'Europe'), j.url || '', desc),
           date: j.created_at ? new Date(j.created_at * 1000).toISOString() : null,
-          description: stripHtml(`${j.description || ''} ${(j.tags || []).join(' ')}`),
+          description: desc,
           explicitWorkMode: j.remote ? 'remote' : ''
         });
       }
@@ -637,8 +765,8 @@ async function fetchJSearchOptional() {
   if (!key) return { skipped: true, items: [] };
 
   const preserved = await loadPreviousJSearchJobs();
-  const utcHour = new Date().getUTCHours();
-  const queryIndex = Math.floor(utcHour / 3) % JSEARCH_QUERIES.length;
+  const runSlot = Math.floor(Date.now() / (3 * 3600 * 1000));
+  const queryIndex = runSlot % JSEARCH_QUERIES.length;
   const query = JSEARCH_QUERIES[queryIndex];
   console.log(`[JSearch v2] Requête ${queryIndex + 1}/${JSEARCH_QUERIES.length} : ${query}`);
 
@@ -697,22 +825,22 @@ async function fetchJSearchOptional() {
 // ---------------------------------------------------------------------------
 // 5. ORCHESTRATION, GÉOLOCALISATION FR, DÉDUPLICATION & EXPORT docs/jobs.json
 // ---------------------------------------------------------------------------
-const isFrLoc = (loc) => /\b(france|fr|paris|lyon|bordeaux|martillac|idf|nantes|strasbourg|agen|dijon|annecy|marseille|toulouse|clermont|lille|rennes|nice|saint-maur|saint-mande|charenton|nogent|valmondois|boulogne|issy|94\d{3}|92\d{3}|91\d{3}|95\d{3}|75\d{3})\b/i.test(norm(loc || ''));
+const isFrLoc = (loc) => /\b(france|fr|paris|lyon|bordeaux|martillac|idf|nantes|strasbourg|entzheim|agen|dijon|annecy|marseille|toulouse|clermont|lille|mouvaux|rennes|nice|saint-maur|saint-mande|saint-romain-de-popey|charenton|nogent|valmondois|ecouen|villejuif|kremlin|creteil|clichy|colombes|boulogne|issy|94\d{3}|92\d{3}|91\d{3}|95\d{3}|75\d{3}|69\d{3}|59\d{3}|67\d{3})\b/i.test(norm(loc || ''));
 
-// Priorité au TITRE (ex. "Poste basé à Bordeaux") avant la description ("à Martillac")
-function extractExplicitCity(title, desc) {
+function extractExplicitCityMeta(title, desc) {
   const re = /(?:poste\s+(?:est\s+)?bas[eé][e]?|bas[eé][e]?|based\s+in)\s+(?:[aà]\s+)?([A-ZÀ-Ÿa-zà-ÿ][A-ZÀ-Ÿa-zà-ÿ'\s-]{2,26})(?=\s*[,;().\n]|$)/i;
   const stop = new Set(['france', 'europe', 'paris region', 'ile de france', 'idf', 'remote', 'full', 'part', 'the']);
   const pick = (text) => {
     const m = String(text || '').match(re);
-    if (!m) return '';
-    const city = norm(m[1]).replace(/\b(le|la|les|sur|en|au|aux|de|du|des)\b/g, ' ').replace(/\s+/g, ' ').trim();
-    return (city.length >= 3 && !stop.has(city)) ? city.split(' ')[0] : '';
+    if (!m) return null;
+    const rawDisplay = m[1].trim().replace(/\s+/g, ' ');
+    const cityNorm = norm(rawDisplay).replace(/\b(le|la|les|sur|en|au|aux|de|du|des)\b/g, ' ').replace(/\s+/g, ' ').trim();
+    if (cityNorm.length < 3 || stop.has(cityNorm)) return null;
+    return { key: cityNorm.split(' ')[0], display: rawDisplay };
   };
   return pick(title) || pick(String(desc || '').slice(0, 600));
 }
 
-// Affine uniquement les localisations génériques "France" / "FR" (Adzuna & JSearch)
 function enrichGenericFrenchLocation(company, location, description) {
   const loc = cleanInline(location);
   const locLow = norm(loc);
@@ -724,6 +852,14 @@ function enrichGenericFrenchLocation(company, location, description) {
 
   if (/\bseptodont\b/.test(compLow)) return 'Saint-Maur-des-Fossés (94), France';
   if (/\bprevor\b/.test(compLow)) return 'Valmondois (95), France';
+  if (/\bcorwave\b/.test(compLow)) return 'Clichy (92), France';
+  if (/\bexcelya\b/.test(compLow)) return 'Boulogne-Billancourt (92), France';
+  if (/\brobeaute\b/.test(compLow)) return 'Paris, France';
+  if (/\bdamae\s+medical\b/.test(compLow)) return 'Paris, France';
+  if (/\bvygon\b/.test(compLow)) return 'Écouen (95), France';
+  if (/\braffin\s+medical\b/.test(compLow) || /\braffin\s+medical\b/.test(dNorm)) {
+    return 'Saint-Romain-de-Popey (69), France';
+  }
 
   if (/\bile[\s-]*de[\s-]*france\s+ouest\s*\(\s*92\s*\)/.test(dNorm)) {
     return /\brennes\s*\(\s*35\s*\)/.test(dNorm) ? 'Île-de-France (92) / Rennes (35), FR' : 'Île-de-France (92), FR';
@@ -763,7 +899,6 @@ async function main() {
     }
   };
 
-  await safeRun('France Travail v2', fetchFranceTravail);
   await safeRun('Adzuna FR', fetchAdzunaOptional);
   await safeRun('JSearch FR', fetchJSearchOptional);
   await safeRun('The Muse', fetchTheMuse);
@@ -778,6 +913,7 @@ async function main() {
   for (const s of RECRUITEE) await safeRun(`Rec:${s}`, () => fetchRecruitee(s));
   for (const s of WORKABLE) await safeRun(`Wk:${s}`, () => fetchWorkable(s));
   for (const t of TEAMTAILOR_RSS) await safeRun(`TT:${t.company}`, () => fetchTeamtailor(t));
+  for (const ts of TALENTSOFT_RSS) await safeRun(`TS:${ts.company}`, () => fetchTalentSoftRss(ts));
   for (const s of BREEZY) await safeRun(`Br:${s}`, () => fetchBreezy(s));
   for (const s of PERSONIO) await safeRun(`Pe:${s}`, () => fetchPersonio(s));
   for (const s of PINPOINT) await safeRun(`Pi:${s}`, () => fetchPinpoint(s));
@@ -803,10 +939,10 @@ async function main() {
     const pA = SOURCE_PRIORITY[a.sourceLabel] ?? 50;
     const pB = SOURCE_PRIORITY[b.sourceLabel] ?? 50;
     if (pB !== pA) return pB > pA ? b : a;
-    const explicitCity = extractExplicitCity(a.title, a.description) || extractExplicitCity(b.title, b.description);
-    if (explicitCity) {
-      const aHit = norm(a.location).includes(explicitCity);
-      const bHit = norm(b.location).includes(explicitCity);
+    const meta = extractExplicitCityMeta(a.title, a.description) || extractExplicitCityMeta(b.title, b.description);
+    if (meta) {
+      const aHit = norm(a.location).includes(meta.key);
+      const bHit = norm(b.location).includes(meta.key);
       if (aHit !== bHit) return bHit ? b : a;
     }
     if (isFrLoc(b.location) !== isFrLoc(a.location)) return isFrLoc(b.location) ? b : a;
@@ -845,8 +981,19 @@ async function main() {
       const extra = j._cities || [];
       const out = { ...j };
       delete out._cities;
-      if (extra.length > 0) {
-        out.location = `${out.location} (+${extra.length} ville${extra.length > 1 ? 's' : ''})`;
+
+      const titleCity = extractExplicitCityMeta(out.title, '');
+      if (titleCity && !norm(out.location).includes(titleCity.key)) {
+        const dNorm = norm(String(out.description || '').slice(0, 1200));
+        const suffix = (isFrLoc(out.location) || /poste\s+bas[eé]/i.test(out.title)) ? ', France' : '';
+        out.location = (titleCity.key === 'bordeaux' && dNorm.includes('martillac'))
+          ? 'Bordeaux (Martillac), France'
+          : `${titleCity.display}${suffix}`;
+      }
+
+      const cleanExtra = extra.filter((c) => !norm(out.location).includes(norm(c)));
+      if (cleanExtra.length > 0 && !/\(\+\d+\s+ville/i.test(out.location)) {
+        out.location = `${out.location} (+${cleanExtra.length} ville${cleanExtra.length > 1 ? 's' : ''})`;
       }
       return out;
     })
