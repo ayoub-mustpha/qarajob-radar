@@ -1,4 +1,4 @@
-// scripts/fetch_qara_jobs.mjs (v2.1 — raffinements post run 2026-12-25)
+// scripts/fetch_qara_jobs.mjs (v2.2 — raffinements post run 2026-12-25 02:19 UTC)
 // Collecteur QARA / Dispositifs Médicaux pour QARAJob Live (GitHub Actions)
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -163,7 +163,7 @@ async function fetchWithTimeout(url, opts = {}, timeoutMs = TIMEOUT_MS) {
     return await fetch(url, {
       ...opts,
       signal: ctrl.signal,
-      headers: { 'User-Agent': 'QARAJob-Radar/2.1', ...(opts.headers || {}) }
+      headers: { 'User-Agent': 'QARAJob-Radar/2.2', ...(opts.headers || {}) }
     });
   } finally {
     clearTimeout(timer);
@@ -183,7 +183,7 @@ async function getText(url, opts = {}) {
 }
 
 // ---------------------------------------------------------------------------
-// FILTRE MÉTIER QARA v2.1 (SYNCHRONISÉ AVEC qarajob-live.html v12.1)
+// FILTRE MÉTIER QARA v2.2 (SYNCHRONISÉ AVEC qarajob-live.html v12.1 + GTM Veeva)
 // ---------------------------------------------------------------------------
 function isValidQara(title, desc, isPureHealth = false) {
   const rawTitle = cleanTitle(title);
@@ -200,8 +200,8 @@ function isValidQara(title, desc, isPureHealth = false) {
   const hardExcludeTitle = /\b(java|javascript|typescript|python|golang|rust|c\+\+|c#|dotnet|\.net|ruby|php|swift|kotlin|scala|react|angular|vue|node\.?js|frontend|front[\s-]*end|backend|back[\s-]*end|full[\s-]*stack|fullstack|software\s+(?:engineer|developer|architect|dev)|developpeur|developer|devops|sre|site\s+reliability|cloud\s+(?:engineer|architect)|data\s+engineer|data\s+scientist|machine\s+learning|ml\s+engineer|ai\s+engineer|qa\s+automation|test\s+automation|automation\s+qa|sdet|mobile\s+(?:engineer|developer)|ios|android|embedded\s+software|firmware|cybersecurity|soc\s+analyst|threat\s+detection|managed\s+detection|sales|account\s+executive|business\s+development|bdr|sdr|marketing|recruiter|talent\s+acquisition|human\s+resources|hr\s+business\s+partner|hrbp|\bhr\b|\brh\b|comptable|accountant|controller|finance|financial|legal\s+counsel|compliance\s+counsel|legal\s+technology|juriste|paralegal|privacy\s+compliance|data\s+privacy|ethics\s*(?:&|and|,)\s*compliance|it\s*-\s*ethics|mobility\s+and\s+compliance|security\s*&\s*compliance|member\s+experience|member\s+care|customer\s+success|customer\s+support|call\s+center|cx\s+lead|proposals?\s+manager|product\s+designer|ux|ui\s+designer|graphic\s+designer|chef\s+de\s+projet\s+it|scrum\s+master|product\s+owner|it\s+support|helpdesk|sysadmin|network\s+engineer|chantier|batiment|genie\s+civil|ferroviaire|aeronautique|automobile|nucleaire|soudage|chaudronnerie|agroalimentaire|food\s+(?:store|safety|supplements?|testing|hygiene)|hygiene\s+alimentaire|gms\b|cosmetics?|complements?\s+alimentaires?|pet\s+(?:food|nutrition)|environment(?:al)?\s+(?:testing|quality)|audit\s+methodology|haccp|linguistic|localization|translation|traducteur|game\s+qa|assurance\s+credit|aml\b|kyc\b|tax\s+compliance|anti[\s-]*fraud|anti[\s-]*corruption|privacy\s+counsel|dpo\b)\b/i;
   if (hardExcludeTitle.test(tNorm)) return false;
 
-  // 2. Divisions / contextes hors MedTech-Pharma sur toute la fiche (y compris pied de page)
-  const hardDivisionRe = /\b(eurofins\s+hygiene\s+alimentaire|eurofins\s+analyses\s+alimentaires|eurofins\s+environment\s+testing|eurofins\s+usa\s+food\s+testing|eurofins\s+cosmetics|division\s+alimentaire\s+france|animal\s+legal\s+defense\s+fund|pet\s+nutrition\s+care|zesty\s+paws|food\s+supplements?\s+(?:development|products?|portfolio)|global\s+cosmetic\s+regulations|cosmetics,\s*personal\s+care|contact\s+centre\s+or\s+member\s+support|nylon\s+recycling|decarbonising\s+the\s+textile|big\s+four\s+audit|financial\s+statements|sapin\s+ii|anti[\s-]*corruption|hcc\s+officer|foreign\s+corrupt\s+practices|payment\s+institution|acpr\b|amlo\b|mifid|basel\s+iii|crypto|blockchain)\b/i;
+  // 2. Divisions / contextes hors MedTech-Pharma (y compris GTM/ventes SaaS type Veeva Strategy)
+  const hardDivisionRe = /\b(eurofins\s+hygiene\s+alimentaire|eurofins\s+analyses\s+alimentaires|eurofins\s+environment\s+testing|eurofins\s+usa\s+food\s+testing|eurofins\s+cosmetics|division\s+alimentaire\s+france|animal\s+legal\s+defense\s+fund|pet\s+nutrition\s+care|zesty\s+paws|food\s+supplements?\s+(?:development|products?|portfolio)|global\s+cosmetic\s+regulations|cosmetics,\s*personal\s+care|contact\s+centre\s+or\s+member\s+support|nylon\s+recycling|decarbonising\s+the\s+textile|big\s+four\s+audit|financial\s+statements|sapin\s+ii|anti[\s-]*corruption|hcc\s+officer|foreign\s+corrupt\s+practices|payment\s+institution|acpr\b|amlo\b|mifid|basel\s+iii|crypto|blockchain|support\s+to\s+sales\s+teams\s+driving\s+new\s+opportunities|adoption\s+of\s+veeva['’]?s\s+regulatory\s+products)\b/i;
   if (hardDivisionRe.test(fullNorm)) return false;
 
   const softHybrid = /\b(qhse|qse|hse|ehs|hygiene\s+securite|environnement|securite\s+incendie|data\s+analyst)\b/i;
@@ -695,17 +695,47 @@ async function fetchJSearchOptional() {
 }
 
 // ---------------------------------------------------------------------------
-// 5. ORCHESTRATION, DÉDUPLICATION MULTI-VILLES & EXPORT docs/jobs.json
+// 5. ORCHESTRATION, GÉOLOCALISATION FR, DÉDUPLICATION & EXPORT docs/jobs.json
 // ---------------------------------------------------------------------------
-const isFrLoc = (loc) => /\b(france|fr|paris|lyon|bordeaux|martillac|idf|nantes|strasbourg|agen|dijon|annecy|marseille|toulouse|clermont|lille|rennes|nice|saint-mande|charenton|nogent|boulogne|issy|94\d{3}|92\d{3}|91\d{3}|75\d{3})\b/i.test(norm(loc || ''));
+const isFrLoc = (loc) => /\b(france|fr|paris|lyon|bordeaux|martillac|idf|nantes|strasbourg|agen|dijon|annecy|marseille|toulouse|clermont|lille|rennes|nice|saint-maur|saint-mande|charenton|nogent|valmondois|boulogne|issy|94\d{3}|92\d{3}|91\d{3}|95\d{3}|75\d{3})\b/i.test(norm(loc || ''));
 
+// Priorité au TITRE (ex. "Poste basé à Bordeaux") avant la description ("à Martillac")
 function extractExplicitCity(title, desc) {
-  const sample = `${title || ''}\n${String(desc || '').slice(0, 600)}`;
-  const m = sample.match(/(?:poste\s+bas[eé]\s+[aà]|bas[eé][e]?\s+[aà]|based\s+in)\s+([A-ZÀ-Ÿa-zà-ÿ][A-ZÀ-Ÿa-zà-ÿ'\s-]{2,26})(?=\s*[,;().\n]|$)/i);
-  if (!m) return '';
-  const city = norm(m[1]).replace(/\b(le|la|les|sur|en|au|aux|de|du|des)\b/g, ' ').replace(/\s+/g, ' ').trim();
+  const re = /(?:poste\s+(?:est\s+)?bas[eé][e]?|bas[eé][e]?|based\s+in)\s+(?:[aà]\s+)?([A-ZÀ-Ÿa-zà-ÿ][A-ZÀ-Ÿa-zà-ÿ'\s-]{2,26})(?=\s*[,;().\n]|$)/i;
   const stop = new Set(['france', 'europe', 'paris region', 'ile de france', 'idf', 'remote', 'full', 'part', 'the']);
-  return (city.length >= 3 && !stop.has(city)) ? city.split(' ')[0] : '';
+  const pick = (text) => {
+    const m = String(text || '').match(re);
+    if (!m) return '';
+    const city = norm(m[1]).replace(/\b(le|la|les|sur|en|au|aux|de|du|des)\b/g, ' ').replace(/\s+/g, ' ').trim();
+    return (city.length >= 3 && !stop.has(city)) ? city.split(' ')[0] : '';
+  };
+  return pick(title) || pick(String(desc || '').slice(0, 600));
+}
+
+// Affine uniquement les localisations génériques "France" / "FR" (Adzuna & JSearch)
+function enrichGenericFrenchLocation(company, location, description) {
+  const loc = cleanInline(location);
+  const locLow = norm(loc);
+  if (locLow !== 'france' && locLow !== 'fr') return loc;
+
+  const compLow = norm(company);
+  const dSample = String(description || '').slice(0, 2600);
+  const dNorm = norm(dSample);
+
+  if (/\bseptodont\b/.test(compLow)) return 'Saint-Maur-des-Fossés (94), France';
+  if (/\bprevor\b/.test(compLow)) return 'Valmondois (95), France';
+
+  if (/\bile[\s-]*de[\s-]*france\s+ouest\s*\(\s*92\s*\)/.test(dNorm)) {
+    return /\brennes\s*\(\s*35\s*\)/.test(dNorm) ? 'Île-de-France (92) / Rennes (35), FR' : 'Île-de-France (92), FR';
+  }
+  const deptMatch = dSample.match(/d[eé]partement\s+(?:des|du|de\s+la|de\s+l['’])\s*([A-ZÀ-Ÿ][A-Za-zÀ-ÿ\s-]{2,28})(?=\s*(?:pour|[,.;\n)]|$))/);
+  if (deptMatch) return `${deptMatch[1].trim()}, France`;
+
+  const baseMatch = dSample.match(/(?:poste\s+(?:est\s+)?bas[eé][e]?|bas[eé][e]?)\s+[aà]\s+([A-ZÀ-Ÿ][A-Za-zÀ-ÿ'\s-]{2,26})(?=\s*(?:intramuros|pour|avec|[,.;\n()]|$))/i);
+  const baseBad = /\b(france|europe|distance|etranger|domicile|teletravail)\b/i;
+  if (baseMatch && !baseBad.test(norm(baseMatch[1]))) return `${baseMatch[1].trim()}, France`;
+
+  return loc;
 }
 
 async function main() {
@@ -754,13 +784,17 @@ async function main() {
 
   const valid = raw
     .filter((j) => j && !isBlacklistedUrl(j.url) && isValidQara(j.title, j.description, Boolean(j.isPureHealth)))
-    .map((j) => ({
-      ...j,
-      title: cleanTitle(j.title),
-      company: cleanInline(j.company),
-      location: cleanInline(j.location),
-      description: stripHtml(j.description || '').slice(0, MAX_DESC)
-    }));
+    .map((j) => {
+      const cleanedDesc = stripHtml(j.description || '').slice(0, MAX_DESC);
+      const cleanedComp = cleanInline(j.company);
+      return {
+        ...j,
+        title: cleanTitle(j.title),
+        company: cleanedComp,
+        location: enrichGenericFrenchLocation(cleanedComp, j.location, cleanedDesc),
+        description: cleanedDesc
+      };
+    });
 
   const byUrl = new Map();
   const byPair = new Map();
@@ -793,7 +827,7 @@ async function main() {
       const cities = new Set(prev._cities || []);
       const loserCity = String(loser.location || '').replace(/\(\+\d+\s+ville[s]?\)/i, '').split(',')[0].trim();
       if (loserCity && !norm(winner.location).includes(norm(loserCity))) cities.add(loserCity);
-      winner._cities = Array.from(cities);
+      winner._cities = Array.from(cities).filter((c) => !norm(winner.location).includes(norm(c)));
       if (winner !== prev) {
         byUrl.delete(normUrl(prev.url));
         byUrl.set(u, winner);
