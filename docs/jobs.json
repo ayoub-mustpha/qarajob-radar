@@ -1,13 +1,12 @@
 {
-  "generatedAt": "2026-12-27T00:18:47.110Z",
+  "generatedAt": "2026-12-27T12:28:35.779Z",
   "count": 231,
   "stats": {
-    "Jobicy": 1,
-    "Himalayas": 6,
+    "Himalayas": 7,
+    "SmartRecruiters": 70,
     "Arbeitnow": 2,
-    "Adzuna FR": 17,
+    "Adzuna FR": 16,
     "Teamtailor": 14,
-    "SmartRecruiters": 69,
     "JSearch": 2,
     "LinkedIn": 2,
     "Workable": 7,
@@ -21,11 +20,12 @@
   "sourceHealth": {
     "Adzuna FR": {
       "status": "ok",
-      "count": 23
+      "count": 24
     },
     "JSearch FR": {
-      "status": "ok",
-      "count": 4
+      "status": "error",
+      "count": 4,
+      "reason": "This operation was aborted"
     },
     "The Muse": {
       "status": "ok",
@@ -41,11 +41,11 @@
     },
     "Jobicy": {
       "status": "ok",
-      "count": 1
+      "count": 0
     },
     "Himalayas": {
       "status": "ok",
-      "count": 6
+      "count": 7
     },
     "SR:Eurofins": {
       "status": "ok",
@@ -93,7 +93,7 @@
     },
     "SR:AbbVie": {
       "status": "ok",
-      "count": 36
+      "count": 37
     },
     "SR:ABL2": {
       "status": "ok",
@@ -342,16 +342,29 @@
   },
   "jobs": [
     {
-      "sourceLabel": "Jobicy",
+      "sourceLabel": "Himalayas",
       "isPureHealth": false,
-      "title": "Clinical Compliance Intern",
-      "company": "Athena",
-      "url": "https://jobicy.com/jobs/171919-clinical-compliance-intern",
-      "location": "USA",
-      "date": "2026-12-26T18:31:45+00:00",
-      "description": "AthenaPsych is a New York State mental health-approved provider of community mental health services for children, adults, and families with behavioral and emotional challenges. We specialize in individual and group psychotherapy for clients with a focus on trauma-informed care. We are dedicated to improving the quality and accessibility of mental health care for all, especially…",
+      "title": "Executive Director, Global Supply Chain Quality & Alliance Management",
+      "company": "Celcuity",
+      "url": "https://himalayas.app/companies/celcuity/jobs/executive-director-global-supply-chain-quality-alliance-management?utm_source=api",
+      "location": "Remote (United States)",
+      "date": "2026-12-27T05:50:46.000Z",
+      "description": "Reporting to the Vice President, Quality Assurance, the Executive Director, Global Supply Chain Quality & Alliance Management will focus on ensuring that all clinical and commercial products manufactured, packaged, released, distributed, and commercialized through global partner networks consistently meet applicable regulatory requirements, quality standards, and patient safety expectations. Reporting to the Vice President, Quality Assurance, the Executive Director, Global Supply Chain Quality & Alliance Management will focus on ensuring that all clinical and commercial products manufactured, packaged, released, distributed, and commercialized through global partner networks consistently meet applicable regulatory requirements, quality standards, and patient safety expectations.\nThe Executive Director provides strategic leadership for global inspection readiness, commercial quality oversight, international licensing and market authorization compliance, and end-to-end supply chain quality across all markets. The role is accountable for ensuring that all required licenses, registrations and quality governance frameworks are established and maintained to support global product commercialization, distribution, and market access, while leading the Global Quality Expansion Strategy to enable international growth, strategic partnerships, new product launches, and affiliate and distributor networks through scalable, inspection-ready quality systems that ensure ongoing compliance with FDA, EMA, MHRA, PMDA, and other global regulatory requirements.\nThe Executive Director, Global Supply Chain Quality & Alliance Management is responsible for the strategic direction, governance, and performance of the company's global quality supply chain and external partner network. This role provides enterprise-wide oversight of partnerships, external manufacturing organizations (CMOs/CDMOs), third-party laboratories, international GDP-compliant distribution networks, affiliate and commercial quality operations.\nResponsibilities:\nExternal Network & CMO Quality Governance\n• Author, implement, and govern the global corporate strategy for the quality oversight of all contract development and manufacturing organizations (CDMOs/CMOs), external packaging partners, and centralized testing laboratories.\n• Serve as the escalation point for critical, high-impact manufacturing deviations, Out-of-Specification (OOS) investigations, and batch failures originating at partner facilities.\n• Establish standard corporate metrics (e.g., CMO Right-First-Time rates) to systematically drive continuous quality improvement across the external manufacturing footprint. Provide executive oversight of quality governance across CMOs, CDMOs, testing laboratories, packaging providers, commercial distributors, and regional affiliates.\n• Lead quality due diligence, integration planning, and risk assessments for new manufacturing partnerships, licensing opportunities, strategic collaborations, and geographic expansion initiatives.\n• Establish quality frameworks supporting global commercialization, product launch readiness, and lifecycle management activities across global markets.\nGlobal Supply Chain & GDP Compliance\n• Formulate and execute the global regulatory compliance roadmap for international product transit, customs security, and cross-border Good Distribution Practices (GDP).\n• Oversee the strategic design, validation, and continuous monitoring of global distribution networks, multi-tiered Third-Party Logistics (3PL) frameworks, and global freight forwarders.\n• Provide strategic Quality leadership to global supply chain operations, ensuring effective quality risk management, supplier oversight, GDP compliance, and business continuity controls are established to support uninterrupted clinical and commercial product supply.\n• Lead global anti-counterfeiting, serialization, and track-and-trace strategies, ensuring compliance with US DSCSA, EU FMD, and market-specific distribution, import/export, and traceability requirements.\n• Establish scalable Quality oversight frameworks for global affiliates, distributors, wholesalers, and third-party logistics providers, ensuring GDP compliance and supporting international market expansion.\nStrategic Supplier Partnerships \n• Establish the master corporate standards for Quality Agreements, leading executive-level negotiations alongside Corporate Procurement, Supply Chain operations, and Legal teams.\n• Oversee the issuance, tracking, and closure of critical Supplier CAPAs to ensure external partners promptly remediate quality system gaps.\n• Partner with Regulatory Affairs, Legal, and Commercial organizations to support product licensing activities, market authorizations, and post-approval regulatory commitments.\n• Establish governance models for strategic quality partnerships supporting commercial growth, international expansion, and outsourced operations.\n• Oversee the Quality aspects of alliance agreements and governance arrangements for strategic partnerships.\nRegulatory Liaison, Inspection Leadership & Executive Reporting\n• Responsible for hosting major global Health Authority inspections (FDA, EMA, MHRA, PMDA and other international agencies) for Celcuity license activities. \n• Lead enterprise-wide inspection readiness and oversee corporate responses to regulatory observations and commitments.\n• Present quality strategy, compliance performance, inspection outcomes, and business-critical risks to Executive Leadership.\nExecutive Qualifications & Requirements\n• Proven success leading multinational Health Authority inspections and complex regulatory remediation.\n• Demonstrated experience supporting global commercial product portfolios, international market expansion, affiliate and distributor oversight across multiple regulatory jurisdictions.\n• Experience establishing and governing quality systems across international affiliates, distributors, and external commercial partners.\n• Strong understanding of ",
       "salary": "",
       "explicitWorkMode": "remote"
+    },
+    {
+      "sourceLabel": "SmartRecruiters",
+      "isPureHealth": true,
+      "title": "CAPA Specialist III",
+      "company": "AbbVie",
+      "url": "https://jobs.smartrecruiters.com/AbbVie/3743990017625576",
+      "location": "Waco, TX, us",
+      "date": "2026-12-27T04:34:45.553Z",
+      "description": "About AbbVie \nAbbVie's mission is to discover and deliver innovative medicines and solutions that solve serious health issues today and address the medical challenges of tomorrow. We strive to have a remarkable impact on people's lives across several key therapeutic areas including immunology, oncology and neuroscience - and products and services in our Allergan Aesthetics portfolio. For more information about AbbVie, please visit us at www.abbvie.com . Follow @abbvie on LinkedIn, Facebook , Instagram , X and YouTube. \n\nPurpose:\nServes as the plant Subject Matter Expert for the CAPA Quality System and performs root cause investigations for exceptions/nonconformities/deviations to required procedures and/or specifications for drug product manufacturing and packaging and provides leadership to the plant CAPA team. \nResponsibilities\n- Provides consistent and thorough exception documents and timely resolution of investigations based on CAPA requirements\n- Coordinates the exception document process and creates exception documents\n- Promotes culture of continuous improvement by identifying problems, conducting root cause analysis and confirming appropriate implementation of corrections, corrective and preventive actions\n- Independently leads complex, high impact investigations\n- Ensures all investigations are written according to corporate and site requirements\n- Leads the implementation and maintenance of the Quality System to meet all applicable regulatory requirements\n- Effectively collaborates/partners with other Quality areas and departments within the plant\n- Ensures all Quality CAPA goals and metrics are met; compiles & communicates relevant data to internal stakeholders\n- Leads team members and/or project teams, including job mentoring or coaching with possibility of direct supervision responsibilities\n\n- Bachelor's degree, preferably in one of the following areas: Biology, Chemistry or Engineering\n- 6+ years of experience in the pharmaceutical industry in Manufacturing, Quality or Engineering\n- Minimum 2+ years writing and/or approving CAPA documents\n- Demonstrates ability to problem solve and utilize analytical skills\n- Knowledge of Quality/Compliance management, Regulations and Standards\n\nApplicable only to applicants applying to a position in any location with pay disclosure requirements under state or local law: ​\n- The compensation range described below is the range of possible base pay compensation that the Company believes in good faith it will pay for this role at the time of this posting based on the job grade for this position. Individual compensation paid within this range will depend on many factors including geographic location, and we may ultimately pay more or less than the posted range. This range may be modified in the future. ​\n\n- We offer a comprehensive package of benefits including paid time off (vacation, holidays, sick), medical/dental/vision insurance and 401(k) to eligible employees.​\n\n- This job is eligible to participate in our short-term incentive programs. ​\n\nNote: No amount of pay is considered to be wages or compensation until such amount is earned, vested, and determinable. The amount and availability of any bonus, commission, incentive, benefits, or any other form of compensation and benefits that are allocable to a particular employee remains in the Company's sole and absolute discretion unless and until paid and may be modified at the Company’s sole and absolute discretion, consistent with applicable law. ​\n\nAbbVie is an equal opportunity employer and is committed to operating with integrity, driving innovation, transforming lives and serving our community.  Equal Opportunity Employer/Veterans/Disabled. \nUS & Puerto Rico only - to learn more, visit https://www.abbvie.com/join-us/equal-employment-opportunity-employer.html \nUS & Puerto Rico applicants seeking a reasonable accommodation, click here to learn more:\nhttps://www.abbvie.com/join-us/reasonable-accommodations.html",
+      "salary": "96500-183500 USD",
+      "explicitWorkMode": "",
+      "explicitContract": "Full-time"
     },
     {
       "sourceLabel": "Himalayas",
@@ -493,7 +506,7 @@
       "url": "https://www.arbeitnow.nl/jobs/companies/bridgebio/manager-quality-assurance-operations-1460",
       "location": "Netherlands (Remote EU)",
       "date": "2026-12-24T06:55:23.000Z",
-      "description": "Mavericks Wanted \n\nWhen was the last time you achieved the impossible? If that thought feels overwhelming, you might want to pause here, but if it sparks excitement...read on \n  \nIn 2015, we pioneered a “moneyball for biotech” approach, pooling projects and promising early-stage research from academia together under one financial umbrella to reduce risk and unleash innovation. This model allows science and small teams of experts to lead the way. We build bridges to groundbreaking advancements in rare disease, and develop life-changing medicines for patients with unmet needs as fast as humanly possible.  \n  \nTogether we define white space, push boundaries, and empower people to solve problems. If you're someone who defies convention, join us and work alongside some of the most respected minds in the industry. Together, we'll ask \"why not?\" and help reengineer the future of biopharma. At BridgeBio, we value curiosity and experimentation—including the ethical & thoughtful use of AI to improve clarity, speed, and quality of work. \n\nWhat You'll Do \n\nThe Manager, Quality Assurance Operations reports directly to the Sr. Director, GMP QA, tasked with manufactured batch release activities of drug substance (DS) and drug product (DP), providing oversight of commercial contract manufacturing organizations (CMOs) ensuring compliance with the current regulated standards and internal procedures. The position requires strong analytical and critical thinking providing review input to complex batch related deviations/investigations/root cause analysis at the CMOs. This position at BridgeBio Affiliate (Eidos Therapeutics) will require strong cross-functional collaboration with internal stakeholders and external parties.\n\nResponsibilities \n\n- Represent QA Operations on internal and external project teams, audits and inspections and participate in monitoring of CMO performance\n\n- Manage batch release activities and communication of batch release schedules to key stakeholders \n\n- Review and approve drug substance, drug product master and executed manufacturing batch records and certificate of analysis from CMOs, including related documents such as specifications, analytical and microbiological methods, stability study protocols, process and method validation protocols and reports\n\n- Author and perform quality review of SOPs and on quality events (deviations, OOSs/OOTs, change requests, supplier notifications, etc.)\n\n- Communicate/escalate manufacturing deficiencies/non-conformances to management, present issues during escalation and work with CMOs to ensure timely resolution\n\n- Contribute to the Annual Product Quality Review (APQR)\n\n- Support review of regulatory filings\n\nWhere You'll Work \n\nThis is a Netherlands-based remote role that will require quarterly, or as needed visits to our San Francisco Office\n\nWho You Are \n\n- Bachelor's Degree in a science discipline with 8+ years of experience within a biopharmaceutical company, or contract research organization, including at least 4+ experience in Quality Operations roles in a current cGMP environment \n\n- Strong knowledge of GMP, SOPs, Quality Systems (e.g. Lot Release, Deviation, Change Control, CAPA), ICH and GxP principles \n\n- Experience with commercial product \n\n- Experience in QC, Analytical Development and process validation highly desired \n\n- Experience in oversight of external vendors \n\n- Excellent verbal and written communication skills, with a strong customer focus \n\n- Excellent organizational skills, ability to manage multiple tasks and competing priorities, and maintain meticulous attention to detail \n\n- Experience with quality systems such as Veeva Vault \n\n- Travel up to 10% total time\n\nRewarding Those Who Make the Mission Possible \n\nWe have high expectations for our team members. We make sure those working hard for patients are rewarded and cared for in return.\n\n- Market leading compensation\n\n- Hybrid work model - we value your flexibility in how you work, but encourage time in the office to strengthen our culture, collaboration, and sense of community\n\n- We provide career development through regular feedback, continuous education and professional development programs\n\n- We celebrate strong performance with financial rewards, peer-to-peer recognition, and growth opportunities\n\nAs a global company, our comprehensive benefits may vary based on location. We have high expectations for our team members. We make sure those working hard for patients are rewarded and cared for in return. \n\nFor BridgeBio Full-Time U.S Based Roles: \n\nFinancial & Rewards \n\n- Market-leading compensation \n\n- 401(k) with employer match \n\n- Employee Stock Purchase Program (ESPP) \n\n- Pre-tax commuter benefits (transit and parking) \n\n- Referral bonus for hired candidates \n\n- Subsidized lunch and parking on in-office days \n\nHealth & Well-Being \n\n- 100% employer-paid medical, dental, and vision premiums for you and your dependents \n\n- Health Savings Account (HSA) with annual employer contributions, plus Flexible Spending Accounts (FSA) \n\n- Fertility & family-forming benefits \n\n- Expanded mental health support (therapy and coaching resources) \n\n- Hybrid work model with flexibility \n\n- Flexible, “take-what-you-need” paid time off and company-paid holidays \n\n- Comprehensive paid medical and parental leave to care for yourself and your family \n\nSkill Development & Career Paths: \n\n- People are part of our growth and success story - from discovery to active drug trials and FDA pipelines, there are endless opportunities for skill development and internal mobility \n\n- We provide career pathing through regular feedback, continuous education and professional development programs via LinkedIn Learning, LifeLabs, & BetterUp Coaching \n\n- We celebrate strong performance with financial rewards, peer-to-peer recognition, and growth opportunities \n\nBy applying, you acknowledge that BridgeBio will process your personal information as described in our Global Candidate Privacy Notice . \n\nFind Jobs in",
+      "description": "Mavericks Wanted \n\nWhen was the last time you achieved the impossible? If that thought feels overwhelming, you might want to pause here, but if it sparks excitement...read on \n  \nIn 2015, we pioneered a “moneyball for biotech” approach, pooling projects and promising early-stage research from academia together under one financial umbrella to reduce risk and unleash innovation. This model allows science and small teams of experts to lead the way. We build bridges to groundbreaking advancements in rare disease, and develop life-changing medicines for patients with unmet needs as fast as humanly possible.  \n  \nTogether we define white space, push boundaries, and empower people to solve problems. If you're someone who defies convention, join us and work alongside some of the most respected minds in the industry. Together, we'll ask \"why not?\" and help reengineer the future of biopharma. At BridgeBio, we value curiosity and experimentation—including the ethical & thoughtful use of AI to improve clarity, speed, and quality of work. \n\nWhat You'll Do \n\nThe Manager, Quality Assurance Operations reports directly to the Sr. Director, GMP QA, tasked with manufactured batch release activities of drug substance (DS) and drug product (DP), providing oversight of commercial contract manufacturing organizations (CMOs) ensuring compliance with the current regulated standards and internal procedures. The position requires strong analytical and critical thinking providing review input to complex batch related deviations/investigations/root cause analysis at the CMOs. This position at BridgeBio Affiliate (Eidos Therapeutics) will require strong cross-functional collaboration with internal stakeholders and external parties.\n\nResponsibilities \n\n- Represent QA Operations on internal and external project teams, audits and inspections and participate in monitoring of CMO performance\n\n- Manage batch release activities and communication of batch release schedules to key stakeholders \n\n- Review and approve drug substance, drug product master and executed manufacturing batch records and certificate of analysis from CMOs, including related documents such as specifications, analytical and microbiological methods, stability study protocols, process and method validation protocols and reports\n\n- Author and perform quality review of SOPs and on quality events (deviations, OOSs/OOTs, change requests, supplier notifications, etc.)\n\n- Communicate/escalate manufacturing deficiencies/non-conformances to management, present issues during escalation and work with CMOs to ensure timely resolution\n\n- Contribute to the Annual Product Quality Review (APQR)\n\n- Support review of regulatory filings\n\nWhere You'll Work \n\nThis is a Netherlands-based remote role that will require quarterly, or as needed visits to our San Francisco Office\n\nWho You Are \n\n- Bachelor's Degree in a science discipline with 8+ years of experience within a biopharmaceutical company, or contract research organization, including at least 4+ experience in Quality Operations roles in a current cGMP environment \n\n- Strong knowledge of GMP, SOPs, Quality Systems (e.g. Lot Release, Deviation, Change Control, CAPA), ICH and GxP principles \n\n- Experience with commercial product \n\n- Experience in QC, Analytical Development and process validation highly desired \n\n- Experience in oversight of external vendors \n\n- Excellent verbal and written communication skills, with a strong customer focus \n\n- Excellent organizational skills, ability to manage multiple tasks and competing priorities, and maintain meticulous attention to detail \n\n- Experience with quality systems such as Veeva Vault \n\n- Travel up to 10% total time\n\nRewarding Those Who Make the Mission Possible \n\nWe have high expectations for our team members. We make sure those working hard for patients are rewarded and cared for in return.\n\n- Market leading compensation\n\n- Hybrid work model - we value your flexibility in how you work, but encourage time in the office to strengthen our culture, collaboration, and sense of community\n\n- We provide career development through regular feedback, continuous education and professional development programs\n\n- We celebrate strong performance with financial rewards, peer-to-peer recognition, and growth opportunities\n\nAs a global company, our comprehensive benefits may vary based on location. We have high expectations for our team members. We make sure those working hard for patients are rewarded and cared for in return. \n\nFor BridgeBio Full-Time U.S Based Roles: \n\nFinancial & Rewards \n\n- Market-leading compensation \n\n- 401(k) with employer match \n\n- Employee Stock Purchase Program (ESPP) \n\n- Pre-tax commuter benefits (transit and parking) \n\n- Referral bonus for hired candidates \n\n- Subsidized lunch and parking on in-office days \n\nHealth & Well-Being \n\n- 100% employer-paid medical, dental, and vision premiums for you and your dependents \n\n- Health Savings Account (HSA) with annual employer contributions, plus Flexible Spending Accounts (FSA) \n\n- Fertility & family-forming benefits \n\n- Expanded mental health support (therapy and coaching resources) \n\n- Hybrid work model with flexibility \n\n- Flexible, “take-what-you-need” paid time off and company-paid holidays \n\n- Comprehensive paid medical and parental leave to care for yourself and your family \n\nSkill Development & Career Paths: \n\n- People are part of our growth and success story - from discovery to active drug trials and FDA pipelines, there are endless opportunities for skill development and internal mobility \n\n- We provide career pathing through regular feedback, continuous education and professional development programs via LinkedIn Learning, LifeLabs, & BetterUp Coaching \n\n- We celebrate strong performance with financial rewards, peer-to-peer recognition, and growth opportunities \n\nBy applying, you acknowledge that BridgeBio will process your personal information as described in our Global Candidate Privacy Notice . \n\nFind more En",
       "explicitWorkMode": ""
     },
     {
@@ -1069,7 +1082,7 @@
       "isPureHealth": false,
       "title": "Ingénieur(e) Affaires Réglementaires - Dispositifs Médicaux - F/H (CDI)",
       "company": "NEO2 Consultant",
-      "url": "https://www.adzuna.fr/land/ad/6005190825?se=Mk6j1IoB8hG4X-rdiT4GKw&utm_medium=api&utm_source=d2706a58&v=1A1024D9323BE668C24530AF8618E089CE4B116C",
+      "url": "https://www.adzuna.fr/details/6005190825?utm_medium=api&utm_source=d2706a58",
       "location": "1er Arrondissement, Paris",
       "date": "2026-12-15T17:04:07Z",
       "description": "L'ENTREPRISE Créée en 2008, NEO2 est une société de conseil et d'assistance technique, spécialisée dans les métiers de l’ingénierie de process et des infrastructures industrielles. Notre groupe compte plus de 800 collaborateurs et intervient auprès de grands comptes dans les secteurs de l’Energie, l’Environnement, la Pharmaceutique, la Santé, l'Agroalimentaire, Infrastructure / BTP, Naval, Défense, etc sur des projets industriels ou digitaux. Comment ? Nous détachons nos consultants ingénieurs,…",
@@ -1246,6 +1259,30 @@
       "explicitContract": "Full-time"
     },
     {
+      "sourceLabel": "Adzuna FR",
+      "isPureHealth": false,
+      "title": "Charge d'Affaires Reglementaires Dispositifs Medicaux H/F",
+      "company": "Laboratoires Théa",
+      "url": "https://www.adzuna.fr/land/ad/6003090501?se=zMwCxPAB8hGZYdK6z4Ms1g&utm_medium=api&utm_source=d2706a58&v=0AAE3E617A47AF00B2AC58ED8B0DAE8E78E7BBE9",
+      "location": "Clermont-Ferrand, Puy-de-Dôme",
+      "date": "2026-12-14T04:46:27Z",
+      "description": "En rejoignant l'équipe d'Emmanuelle, Responsable Affaires réglementaires enregistrements Dispositifs Médicaux : Vous êtes en charge des dossiers techniques réglementaires d'un portefeuille produits pour l'union européenne et le canada ainsi que des documents réglementaires attenants (gestion des risques, GSPR, classification). Vous participez à l'élaboration/modification des éléments fournis avec le dispositif médical (labelling, packaging). Vous représentez les affaires réglementaires au sein …",
+      "salary": "41000-41000 €",
+      "explicitContract": ""
+    },
+    {
+      "sourceLabel": "Adzuna FR",
+      "isPureHealth": false,
+      "title": "Consultant Affaires Réglementaires - Pharma & Dispositifs Médicaux H/F",
+      "company": "Meent Life Sciences",
+      "url": "https://www.adzuna.fr/land/ad/6003090436?se=zMwCxPAB8hGZYdK6z4Ms1g&utm_medium=api&utm_source=d2706a58&v=D1AE9967E31B18969B7FEC8E66BFA7840B1DC761",
+      "location": "Boulogne-Billancourt, Hauts-de-Seine",
+      "date": "2026-12-14T04:46:26Z",
+      "description": "Selon votre expertise, vous pourrez intervenir sur des activités réglementaires en environnement pharmaceutique et/ou dispositifs médicaux : Affaires Réglementaires Pharma - Préparation, soumission et suivi des dossiers d'AMM et variations - Gestion des interactions avec les autorités de santé - Revue et mise à jour de la documentation réglementaire - Participation aux activités CMC, étiquetage, publicité ou lifecycle management Affaires Réglementaires Dispositifs Médicaux - Préparation et mise…",
+      "salary": "",
+      "explicitContract": ""
+    },
+    {
       "sourceLabel": "SmartRecruiters",
       "isPureHealth": true,
       "title": "Medical Writer I - Pharmacovigilance",
@@ -1324,10 +1361,10 @@
       "sourceLabel": "Adzuna FR",
       "isPureHealth": false,
       "title": "Ingénieur Affaires Règlementaires et Assurance Qualité Confirmé H/F",
-      "company": "EFOR GROUP",
-      "url": "https://www.adzuna.fr/details/5994273826?utm_medium=api&utm_source=d2706a58",
-      "location": "Isère, Auvergne-Rhône-Alpes",
-      "date": "2026-12-08T08:22:11Z",
+      "company": "Efor Group",
+      "url": "https://www.adzuna.fr/details/5995388327?utm_medium=api&utm_source=d2706a58",
+      "location": "Grenoble, Isère",
+      "date": "2026-12-09T04:53:13Z",
       "description": "Afin d'intervenir au sein des services Qualité et Réglementaires de nos clients, nous recherchons un Ingénieur Assurance Qualité Dispositifs Médicaux Senior(H/F). Vos missions: - Garantir la conformité et l'efficacité du système qualité selon les exigences ISO 13485 et du Règlement (UE) 2017/745 (MDR) ; - Définir et piloter les indicateurs qualité, analyser les tendances et proposer des axes d'amélioration ; - Superviser les processus de gestion des déviations, non-conformités, CAPA et Change C…",
       "salary": "39000-55000 €",
       "explicitContract": ""
@@ -1828,18 +1865,6 @@
       "explicitContract": "FullTime"
     },
     {
-      "sourceLabel": "Adzuna FR",
-      "isPureHealth": false,
-      "title": "Chargé d'Affaires Réglementaires - Dispositifs Médicaux - Rhône-Alpes H/F",
-      "company": "Consultys",
-      "url": "https://www.adzuna.fr/details/5970990431?utm_medium=api&utm_source=d2706a58",
-      "location": "France",
-      "date": "2026-11-19T04:21:42Z",
-      "description": "Nous contribuons à la mise sur le marché de produits de santé sûrs et innovants, tout en participant à la décarbonation, à l'optimisation des ressources et à la transformation numérique. Pour accompagner notre croissance, nous recrutons en CDI un(e) Chargé(e) d'Affaires Réglementaires - Dispositifs Médicaux. VOS MISSIONS - La constitution, la rédaction et la mise à jour des dossiers techniques (Technical Documentation), - L'analyse des exigences réglementaires applicables et leur mise en oeuvre…",
-      "salary": "39000-46000 €",
-      "explicitContract": ""
-    },
-    {
       "sourceLabel": "Greenhouse",
       "isPureHealth": true,
       "title": "Senior Manager, R&D Quality Assurance",
@@ -1998,18 +2023,6 @@
       "salary": "",
       "explicitWorkMode": "",
       "explicitContract": "Full-time"
-    },
-    {
-      "sourceLabel": "Adzuna FR",
-      "isPureHealth": false,
-      "title": "Charge D'Affaires Reglementaires Dispositifs Medicaux - H/F",
-      "company": "Laboratoires Théa",
-      "url": "https://www.adzuna.fr/details/5957253221?utm_medium=api&utm_source=d2706a58",
-      "location": "Puy-de-Dôme, Auvergne-Rhône-Alpes",
-      "date": "2026-11-07T18:25:47Z",
-      "description": "CDI CHARGE D'AFFAIRES REGLEMENTAIRES DISPOSITIFS MEDICAUX - H/F On pourrait commencer par vous donner des chiffres, vous présenter nos valeurs ou notre ambition, même vous raconter l'extraordinaire histoire familiale qui a permis à Théa d’être aujourd'hui le premier laboratoire indépendant en Europe spécialisé dans l'ophtalmologie. On aurait beaucoup à vous raconter, mais gardons ça pour notre rencontre ! READY TO MOVE ? En rejoignant l'équipe d'Emmanuelle, Responsable Affaires réglementaires e…",
-      "salary": "41000-41000 €",
-      "explicitContract": ""
     },
     {
       "sourceLabel": "Greenhouse",
@@ -2933,18 +2946,6 @@
       "salary": "",
       "explicitWorkMode": "",
       "explicitContract": "Full-time"
-    },
-    {
-      "sourceLabel": "Adzuna FR",
-      "isPureHealth": false,
-      "title": "Directeur Qualité et Affaires réglementaires H/F",
-      "company": "Capijobnew",
-      "url": "https://www.adzuna.fr/details/5761599750?utm_medium=api&utm_source=d2706a58",
-      "location": "Paris intramuros, France",
-      "date": "2026-06-12T22:33:30Z",
-      "description": "Nous recherchons pour notre client, belle pépite française rayonnant à l?international, un Directeur Qualité et Affaires réglementaires (H/F) spécialiste des dispositifs médicaux. Le poste est basé à Paris intramuros.Avec plus de 500 collaborateurs à travers le monde, notre client est spécialisé dans le développement et la commercialisation de dispositifs médicaux connectés innovants permettant d?améliorer les connaissances sur diverses aires thérapeutiques.Rattaché(e) à la Direction Générale e…",
-      "salary": "",
-      "explicitContract": ""
     },
     {
       "sourceLabel": "Workable",
