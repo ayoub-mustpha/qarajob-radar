@@ -1,13 +1,14 @@
 {
-  "generatedAt": "2026-12-31T21:11:11.492Z",
-  "count": 242,
+  "generatedAt": "2027-01-01T14:18:53.876Z",
+  "count": 243,
   "stats": {
-    "Arbeitnow": 3,
-    "Himalayas": 7,
-    "SmartRecruiters": 72,
-    "Adzuna FR": 16,
-    "JSearch": 9,
+    "Himalayas": 8,
+    "Jobicy": 1,
+    "Arbeitnow": 4,
+    "Adzuna FR": 14,
+    "SmartRecruiters": 71,
     "Teamtailor": 15,
+    "JSearch": 10,
     "LinkedIn": 3,
     "Workable": 6,
     "Greenhouse": 85,
@@ -20,11 +21,11 @@
   "sourceHealth": {
     "Adzuna FR": {
       "status": "ok",
-      "count": 20
+      "count": 18
     },
     "JSearch FR": {
       "status": "ok",
-      "count": 12
+      "count": 14
     },
     "The Muse": {
       "status": "ok",
@@ -32,7 +33,7 @@
     },
     "Arbeitnow": {
       "status": "ok",
-      "count": 3
+      "count": 4
     },
     "Remotive": {
       "status": "ok",
@@ -40,11 +41,11 @@
     },
     "Jobicy": {
       "status": "ok",
-      "count": 0
+      "count": 1
     },
     "Himalayas": {
       "status": "ok",
-      "count": 8
+      "count": 9
     },
     "SR:Eurofins": {
       "status": "ok",
@@ -92,7 +93,7 @@
     },
     "SR:AbbVie": {
       "status": "ok",
-      "count": 35
+      "count": 34
     },
     "SR:ABL2": {
       "status": "ok",
@@ -296,7 +297,7 @@
     },
     "TS:Vygon": {
       "status": "ok",
-      "count": 4
+      "count": 3
     },
     "TS:UNICANCER": {
       "status": "ok",
@@ -340,6 +341,64 @@
     }
   },
   "jobs": [
+    {
+      "sourceLabel": "Himalayas",
+      "isPureHealth": false,
+      "title": "Senior Medical Writer (Abstracts, Manuscripts)",
+      "company": "Syneos Health India Private Limited",
+      "url": "https://himalayas.app/companies/syneos-health-india-private-limited/jobs/senior-medical-writer-abstracts-manuscripts?utm_source=api",
+      "location": "Remote (India)",
+      "date": "2027-01-01T11:24:00.000Z",
+      "description": "Senior Medical Writer (Abstracts, Manuscripts) Syneos Health® is a leading fully integrated biopharmaceutical solutions organization built to accelerate customer success. Senior Medical Writer (Abstracts, Manuscripts)\nSyneos Health® is a leading fully integrated biopharmaceutical solutions organization built to accelerate customer success. We translate unique clinical, medical affairs and commercial insights into outcomes to address modern market realities.\nOur Clinical Development model brings the customer and the patient to the center of everything that we do. We are continuously looking for ways to simplify and streamline our work to not only make Syneos Health easier to work with, but to make us easier to work for.\nWhether you join us in a Functional Service Provider partnership or a Full-Service environment, you’ll collaborate with passionate problem solvers, innovating as a team to help our customers achieve their goals. We are agile and driven to accelerate the delivery of therapies, because we are passionate to change lives.\nDiscover what our 29,000 employees, across 110 countries already know:\nWORK HERE MATTERS EVERYWHERE\nWhy Syneos Health\n\n- We are passionate about developing our people, through career development and progression; supportive and engaged line management; technical and therapeutic area training; peer recognition and total rewards program.\n\n- We are committed to our Total Self culture – where you can authentically be yourself. Our Total Self culture is what unites us globally, and we are dedicated to taking care of our people.\n\n- We are continuously building the company we all want to work for and our customers want to work with. Why? Because when we bring together diversity of thoughts, backgrounds, cultures, and perspectives – we’re able to create a place where everyone feels like they belong.\n\nJob Responsibilities\n\n- Mentors and leads less experienced medical writers on complex projects, as necessary.\n\n- Acts as lead for assigned writing projects.\n\n- Manages medical writing activities associated with individual studies, coordinating medical writing activities within and across departments with minimal supervision.\n\n- Develops or supports a variety of documents that include, but not limited to:\n\n- Clinical journal manuscripts, clinical journal abstracts, posters, and client presentations.\n\n- Identifies and proposes solutions to resolve issues and questions arising during the writing process, including resolution or escalation as appropriate.\n\n- Reviews statistical analysis plans and table/figure/listing specifications for appropriate content, and for grammar, format, and consistency.\n\n- Interacts with department head and staff members in data management, biostatistics, regulatory affairs, and medical affairs as necessary to produce writing deliverables.\n\n- Serves as peer reviewer on internal review team providing review comments on draft and final documents.\n\n- Adheres to established regulatory standards, including but not limited to Journal/congress specific guidelines, as well as Company Standard Operating Procedures, client standards, and Company and/or client approved templates when completing medical writing projects, on-time and on-budget.\n\n- Performs on-line clinical literature searches, as applicable.\n\n- Familiarity with figure-creation and data visualization software, including tools such as GraphPad Prism and Adobe Illustrator, for developing high-quality scientific figures and graphics.\n\n- Familiarity with publication planning software e.g. Datavision\n\n- Maintains familiarity with current industry practices and regulatory requirements and guidelines that affect medical writing.\n\n- Maintains awareness of budget specifications for assigned projects, working within the budgeted hours and communicating changes to medical writing leadership.\n\n- Completes required administrated tasks within the specified timeframes.\n\n- Performs other work-related duties as assigned. Minimal travel may be required (less than 25%).\n\nGet to know Syneos Health\nOver the past 5 years, we have worked with 94% of all Novel FDA Approved Drugs, 95% of EMA Authorized Products and over 200 Studies across 73,000 Sites and 675,000+ Trial patients.\nNo matter what your role is, you’ll take the initiative and challenge the status quo with us in a highly competitive and ever-changing environment. Learn more about Syneos Health.\n\nAdditional Information\nTasks, duties, and responsibilities as listed in this job description are not exhaustive. The Company, at its sole discretion and with no prior notice, may assign other tasks, duties, and job responsibilities. Equivalent experience, skills, and/or education will also be considered so qualifications of incumbents may differ from those listed in the Job Description. The Company, at its sole discretion, will determine what constitutes as equivalent to the qualifications described above. Further, nothing contained herein should be construed to create an employment contract. Occasionally, required skills/experiences for jobs are expressed in brief terms. Any language contained herein is intended to fully comply with all obligations imposed by the legislation of each country in which it operates, including the implementation of the EU Equality Directive, in relation to the recruitment and employment of its employees. The Company is committed to compliance with the Americans with Disabilities Act, including the provision of reasonable accommodations, when appropriate, to assist employees or applicants to perform the essential functions of the job.\nOriginally posted on Himalayas",
+      "salary": "",
+      "explicitWorkMode": "remote"
+    },
+    {
+      "sourceLabel": "Jobicy",
+      "isPureHealth": false,
+      "title": "CMC & Manufacturing Lead, Life Sciences",
+      "company": "Anthropic",
+      "url": "https://jobicy.com/jobs/174199-cmc-manufacturing-lead-life-sciences",
+      "location": "USA",
+      "date": "2027-01-01T10:22:02+00:00",
+      "description": "About Anthropic Anthropic’s mission is to create reliable, interpretable, and steerable AI systems. We want AI to be safe and beneficial for our users and for society as a whole. Our team is a quickly growing group of committed researchers, engineers, policy experts, and business leaders working together to build beneficial AI systems. About the…",
+      "salary": "",
+      "explicitWorkMode": "remote"
+    },
+    {
+      "sourceLabel": "Arbeitnow",
+      "isPureHealth": false,
+      "title": "Senior Medical Writer",
+      "company": "Wundermanthompson",
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/wundermanthompson/senior-medical-writer-london-180849",
+      "location": "London",
+      "date": "2027-01-01T06:55:17.000Z",
+      "description": "Who We Are \n\nVML is a global creative company that combines brand experience, customer experience, and commerce to create connected brands that drive growth. Guided by a Human First philosophy, VML is known for its innovative work for brands and consistently ranks among the world’s leading creative companies, including the WARC Creative 100. VML’s global network spans 55+ markets with principal offices in Buenos Aires, Kansas City, London, New York, São Paulo, Shanghai and Singapore. \n\nVML is part of WPP, the trusted growth partner for the world's leading brands. Powered by exceptional talent and our agentic marketing platform WPP Open, WPP unites cutting-edge media intelligence and data solutions, creativity, production, enterprise solutions and expert strategic counsel. \n\nFor more information, please visit www.vml.com and follow along on   LinkedIn #WeAreVML.\n\nWe are seeking highly motivated Senior Medical Writers to join our growing team servicing the needs of global Pharmaceutical and Medical device companies. \n\nCore aspects of the role – Medical writer: \n\n- Hands on development of a range of scientific/medical education materials such as slide decks, KOL presentations and content for Ad Boards \n\n- Review and refine documents with support of senior writers/scientific director to ensure that they meet industry standards and client-specific requirements \n\n- Gain a thorough understanding of your assigned client's product and brand strategy, therapeutic landscape, and competitive environment \n\n- Participate in client meetings, contributing to discussions and taking detailed notes \n\n- Stay up to date on the latest trends, regulations, and documentation practices to support both internal development and client engagement, with support from senior team members \n\n- Work on self-development by ensuring quick and comprehensive understanding of new therapeutic areas, thereby inspiring team and client confidence \n\n- Proactively maintain and update project reference packs, document templates and style guides \n\nCore aspects of the role – Senior Medical writer: \n\n- Hands on development – and oversight – of a range of scientific/medical education materials such as slide decks, KOL presentations and content for Ad Boards \n\n- Leading discussions on scientific content with clients and external experts (KOLs), both face to face (when necessary) and on calls \n\n- Able to contribute to scientific strategy development to inform tactical planning of accounts, both internally and with clients \n\n- Contribute to organic growth opportunities on accounts and provide scientific input for proposals for business growth \n\n- Mentor and coach more junior writers (may not always be relevant depending on size and composition of workstream team). \n\nKey Requirements: \n\n- Bachelor’s degree or PhD in a biology- or medicine-related discipline \n\n- 5+ years experience for Senior Medical Writer, ideally gained within a med comms agency \n\n- Business professional / fluent speaker of English \n\n- Proficient with MS Office tools (Word, Excel, PowerPoint); general tech aptitude and willingness to learn new software \n\n- Excellent written and verbal communication skills with a s trong attention to detail and commitment to accuracy \n\n- Ability to work effectively in a team environment and manage multiple tasks \n\nWe believe the best work happens when we're together, fostering creativity, collaboration, and connection. That's why we’ve adopted a hybrid approach, with teams in the office an average of four days a week. If you require accommodations or flexibility, please discuss this with the hiring team during the interview process. \n\nWPP (VML) is an equal opportunity employer and considers applicants for all positions without discrimination or regard to characteristics. We are committed to fostering a culture of respect in which everyone feels they belong and has the same opportunities to progress in their careers. \n\nWhen you click \"Submit Application\", this will send any information you add below to VML. Before you do this, we think it's a good idea to read through our Recruitment Privacy Policy . California residents should read our California Recruitment Privacy Notice . This explains what we do with your personal data when you apply for a role with us, and, how you can update the information you have provided us with or how to remove it.\n\nFind more English Speaking Jobs in United Kingdom on Arbeitnow Medical Communications",
+      "explicitWorkMode": ""
+    },
+    {
+      "sourceLabel": "Adzuna FR",
+      "isPureHealth": false,
+      "title": "DIRECTEUR QUALITÉ ET AFFAIRES RÉGLEMENTAIRES H/F",
+      "company": "Cofabrik",
+      "url": "https://www.adzuna.fr/details/6027104850?utm_medium=api&utm_source=d2706a58",
+      "location": "Grenoble, Isère",
+      "date": "2027-01-01T05:00:27Z",
+      "description": "QUELLE SERA VOTRE MISSION ? En tant que membre du COMEX, vous définissez et pilotez la stratégie qualité et affaires réglementaires de l'entreprise, en cohérence avec ses ambitions de croissance, d'innovation et de développement international. Partenaire stratégique des différentes directions, vous garantissez la conformité réglementaire des produits tout au long de leur cycle de vie et accompagnez leur développement et leur commercialisation. Vous managez une équipe d'une dizaine de collaborat…",
+      "salary": "",
+      "explicitContract": ""
+    },
+    {
+      "sourceLabel": "Arbeitnow",
+      "isPureHealth": false,
+      "title": "Senior Director, Head of Quality & Responsible Person for Infigratinib, International",
+      "company": "Bridgebio",
+      "url": "https://www.arbeitnow.nl/jobs/companies/bridgebio/senior-director-head-of-quality-responsible-person-for-infigratinib-international-439968",
+      "location": "Europe",
+      "date": "2027-01-01T00:55:24.000Z",
+      "description": "Mavericks Wanted \n\nWhen was the last time you achieved the impossible? If that thought feels overwhelming, you might want to pause here, but if it sparks excitement...read on \n  \nIn 2015, we pioneered a “moneyball for biotech” approach, pooling projects and promising early-stage research from academia together under one financial umbrella to reduce risk and unleash innovation. This model allows science and small teams of experts to lead the way. We build bridges to groundbreaking advancements in rare disease, and develop life-changing medicines for patients with unmet needs as fast as humanly possible.  \n  \nTogether we define white space, push boundaries, and empower people to solve problems. If you're someone who defies convention, join us and work alongside some of the most respected minds in the industry. Together, we'll ask \"why not?\" and help reengineer the future of biopharma. At BridgeBio, we value curiosity and experimentation—including the ethical & thoughtful use of AI to improve clarity, speed, and quality of work. \n\nWhat You’ll Do \n\nThe Senior Director, Head of Quality & Responsible Person, International , leads quality for infigratinib, and will be the designated Responsible Person on the entity's wholesale distribution authorisation. The role reports to the Head of Quality, QED, with a dotted line to local managing director, and is based in the Netherlands. If the entity becomes the marketing authorisation holder for infigratinib, the role also covers the related MAH quality duties. The role holds an unrestricted right of escalation to the entity's full board and is independent of commercial operations and of manufacturing/supply with EU-GDP guidelines, relevant EU directives (including the Falsified Medicines Directive), Dutch Medicines Act, and public service requirements. This role acts as a QA liaison of BridgeBio's contract service providers (CSPs), providing oversight of lot release activities. This role includes reviewing and approving batch records, certificates of analysis, and compliance documents, providing quality review of deviations, change controls, and CAPAs related to assigned CSPs, collaborating closely with CSPs and internal teams such as quality control, manufacturing, regulatory affairs, and supply chain. The role builds and leads a small quality team (deputy RP, QA compliance/QMS, QA operations/GDP), owns the quality management system across the Skeletal Dysplasia assets, and leads WDA licensing, inspection readiness and potentially subsequent MIA readiness, if needed in the future.\n\nResponsibilities \n\nMajor Responsibilities / Accountabilities \n\n- Serve as the named Responsible Person on the WDA: release for distribution, recall decisions, and GDP compliance of the entity\n\n- Leads and develops the entity's quality team: deputy RP, QA compliance/QMS, and QA operations/GDP; and QP\n\n- Manages and improves the Quality Management System (QMS) across the entity's assets in alignment with the established QMS\n\n- Lead the WDA application and IGJ inspection readiness; prepare subsequent MIA readiness (QP recruitment, import and batch-certification processes)\n\n- Own the quality agreement matrix: includes Quality oversight of contract service providers, 3PLs, distributors and intercompany interfaces\n\n- Act as a Quality liaison and provide oversight and quality support of assigned contract service providers\n\n- Perform quality review of assigned quality events such as deviations, change controls, supplier notifications\n\n- Review master manufacturing batch records, including related documents such as specifications, analytical and microbiological methods, stability study protocols, and label proofs\n\n- Manage lot release activities and communication of lot release schedules to key stakeholders\n\n- Communicate manufacturing deficiencies/non-conformances to management and work with CSPs to ensure timely resolution\n\n- Review process and method validation protocols and reports\n\n- Review analytical test results to ensure compliance with approved specifications\n\n- Assist in updating CMC sections of regulatory and quality documents\n\n- Participate in internal and external project team meetings\n\nOther QA/Responsible Person related responsibilities \n\n- Ensure accuracy of quality of records per GDP requirements including GDPs are implemented and maintained in the quality management system requirements for WDA license\n\n- Support and coordinate return, rejected, falsified products, recall operations of medicinal products\n\n- Provide oversight of GDP and GMP activities of active pharmaceutical ingredients (API)\n\n- Ensure WDA and API registration is current with commercial supply chain\n\n- Participate and leads EU/ROW regulatory inspections\n\n- Participate and oversee GMP vendor qualification program\n\n- Oversee the EU/ROW internal audit program, internal training program and ensure data integrity\n\n- Write and review governing procedures as needed (e.g., SOPs, WIs, etc.)\n\n- Other duties as assigned\n\nWhere You’ll Work \n\n- This is a Netherlands based remote role\n\n- Travel 30% of time is expected\n\nWho you are \n\n- BS/MS degree preferably in operations, science, pharmacy\n\n- A diploma, certificate, or other evidence of formal qualifications on completion of GDP/GDP-API training required for registration as an RP by the competent authorities in the Netherlands\n\n- 10+ years in pharmaceutical quality, including significant GDP / distribution quality experience; prior appointment as (or eligibility to be) a Responsible Person strongly preferred\n\n- Experience leading regulatory inspections with EU competent authorities (IGJ preferred)\n\n- Prior experience of managing third party vendors (CMOs, CTLs, 3PLs, etc.)\n\n- Prior relevant knowledge and experience related to the distribution of medical products\n\n- Strong understanding of supply chain concepts, supplier management, inventory management\n\n- Extensive knowledge of US/EU GMPs /GDPs and associated guidance\n\n- Working in a highly regulated environmen",
+      "explicitWorkMode": ""
+    },
     {
       "sourceLabel": "Arbeitnow",
       "isPureHealth": false,
@@ -413,17 +472,6 @@
       "explicitWorkMode": "remote"
     },
     {
-      "sourceLabel": "Arbeitnow",
-      "isPureHealth": false,
-      "title": "Technical Quality Assurance Manager",
-      "company": "Bromcom Computers Plc",
-      "url": "https://www.arbeitnow.co.uk/jobs/companies/bromcom-computers-plc/remote-technical-quality-assurance-manager-bromley-362552",
-      "location": "Remote job, UK",
-      "date": "2026-12-31T06:31:45.000Z",
-      "description": "The Technical QA Manager is responsible for the technical direction, governance and continual improvement of quality engineering across the organisation’s delivery areas.\nThe role defines and maintains the overarching test strategy and ensures that quality engineering practices are practical, risk-based and integrated throughout the software delivery lifecycle.\nThe Technical QA Manager provides direct technical leadership and support to QA Champions and Test Automation Engineers. The role ensures that team testing strategies, automation approaches, quality standards and release evidence are aligned, measurable and consistently applied.\n\nThe purpose of the Technical QA Manager role is to:\n· Define, communicate and maintain the organisational test strategy and supporting quality engineering standards.\n· Enable QA Champions to define and operate effective team and product-area testing strategies.\n· Provide technical direction to Test Automation Engineers on automation strategy, framework design, coding standards, CI/CD integration, reusable components, maintainability, diagnostics, test data and execution reliability.\n· Ensure automated test execution is embedded into delivery pipelines and provides fast, reliable and actionable feedback.\n· Align functional, integration, regression, non-functional and release validation with product, technical and delivery risk.\n· Strengthen developer ownership of testing while providing appropriate governance, coaching and assurance.\n· Ensure AI-generated testing assets and automation code are reviewed critically before use.\n· Defining expectations for pipeline triggers, test execution, quality controls, test-result publication, diagnostic information and failure feedback.\n· Ensuring pipeline automation is reliable, maintainable and proportionate to product and release risk.\n· Improve release confidence through clear, evidence-based quality and automation reporting.\n· Reduce avoidable rework, escaped defects, flaky tests and dependency on manual regression testing.\n\nThe Technical QA Manager should be able to:\n· Define and implement comprehensive, risk-based test strategies across multiple delivery areas.\n· Translate organisational quality objectives into practical engineering standards.\n· Demonstrate practical integration of automated tests into CI/CD pipelines.\n· Define effective pipeline execution, result visibility and failure-feedback approaches.\n· Provide credible technical leadership on modern test automation frameworks.\n· Work effectively with Playwright or equivalent test automation technology.\n· Review and guide maintainable automation code.\n· Understand automation developed using C#, Java or an equivalent object-oriented language.\n· Understand functional, integration, regression, API, user-interface and relevant non-functional testing approaches.\n· Assess the suitability of automation at different levels of a system.\n· Review automation framework design, test architecture and reusable components.\n· Evaluate automation maintainability, test data, environment dependencies and execution reliability.\n· Identify flaky, duplicated, low-value or overly expensive automated tests.\n· Analyse quality and automation evidence to identify systemic risks and improvement priorities.\n· Understand risk management, risk identification and risk-based testing.\n· Coach and influence QA Champions, Test Automation Engineers, developers and delivery stakeholders.\n· Communicate technical quality risks clearly to technical and non-technical audiences.\n· Challenge weak requirements, ineffective controls and poor automation practices constructively.\n· Use AI-assisted testing capabilities critically, with appropriate review, traceability and governance.\n\nThe successful candidate should have:\n· Strong experience in software quality assurance, test automation and quality engineering.\n· Experience providing technical leadership across complex software delivery environments using kaban methodology.\n· Demonstrable experience integrating automated test suites into CI/CD pipelines.\n· Demonstrable experience improving the reliability and feedback value of pipeline-based automated testing.\n· Proven ability to define, implement and govern testing strategies.\n· Experience supporting other quality roles in applying testing strategies within delivery teams.\n· Practical experience with a modern automation framework.\n· Preferable experience with Playwright and Selenium.\n· Practical coding capability in an object-oriented programming language.\n· Experience designing, building or significantly improving maintainable test automation frameworks.\n· Experience reviewing automation architecture and test-code quality.\n· A good understanding of functional, integration, regression and release testing.\n· A good understanding of software delivery lifecycle and release governance.\n· A good understanding of risk management, risk identification and risk-based testing.\n· A proactive and improvement-focused approach.\n· The confidence to challenge poor quality or automation practices constructively.\n\nDesirable experience includes:\n· Experience with Azure DevOps pipelines.\n· Experience configuring automated test execution within build and deployment pipelines.\n· Experience publishing and interpreting automated test results within CI/CD tooling.\n· Experience implementing pipeline quality controls.\n\nThe Technical QA Manager should be measured on:\n· Adoption and effectiveness of organisational testing strategy.\n· Quality and consistency of team and product-area testing strategies.\n· Effectiveness of support provided to QA Champions.\n· Effectiveness of technical direction provided to Test Automation Engineers.\n· Reliable automated test execution within CI/CD pipelines.\n· Faster, clearer and more actionable quality feedback to delivery teams.\n· Increased useful automated coverage in areas of meaningful product risk.\n· Reduced flaky, duplicated and low-value automated tests.\n· Improved maintainability of automation",
-      "explicitWorkMode": "remote"
-    },
-    {
       "sourceLabel": "Adzuna FR",
       "isPureHealth": false,
       "title": "DIRECTEUR QUALITÉ ET AFFAIRES RÉGLEMENTAIRES (F/H)",
@@ -434,21 +482,6 @@
       "description": "QUI SOMMES-NOUS ? Notre client est une entreprise MedTech à dimension internationale, spécialisée dans le développement et la commercialisation de dispositifs médicaux innovants. Dans un contexte de croissance, elle accompagne les professionnels de santé en associant innovation technologique et expertise clinique. QUELLE SERA VOTRE MISSION ? En tant que membre du COMEX, vous définissez et pilotez la stratégie qualité et affaires réglementaires de l’entreprise, en cohérence avec ses ambitions de…",
       "salary": "",
       "explicitContract": ""
-    },
-    {
-      "sourceLabel": "JSearch",
-      "isPureHealth": false,
-      "fromJSearch": true,
-      "cachedAt": "2026-12-31T13:44:30.784Z",
-      "title": "Responsable Affaires réglementaires et qualité - Dispositifs médicaux H/F",
-      "company": "RH Partners",
-      "url": "https://talents.studysmarter.fr/companies/rh-partners/belfort/responsable-affaires-reglementaires-et-qualite-dispositifs-medicaux-h-f-5747159/",
-      "location": "Belfort, FR",
-      "date": "2026-12-30T22:00:00.000Z",
-      "description": "Assembleur et distributeur de dispositifs de perfusion et de nutrition entérale, IMM France (International Medical Mediation) est une PME française de référence sur son marché et située à Belfort (90). Depuis 30 ans, IMM France est aux côtés des professionnels de santé et leur propose des dispositifs médicaux répondant aux plus hauts standards d’exigence. Présent sur la prise en charge des patients à domicile et en milieu hospitalier, nous développons des dispositifs permettant de réaliser antibiothérapie, hydratation ou chimiothérapie à domicile, le patient conservant ainsi une qualité de vie optimale.\nAfin de soutenir notre développement, nous recherchons notre nouveau Responsable Affaires Réglementaires et Qualité h/f. Sous la responsabilité de la Dirigeante, vous êtes garant de la conformité réglementaire de nos dispositifs médicaux au regard des exigences des normes MDR 2017/745, LEA et de la transparence. Vous êtes responsable du respect des normes, des exigences qualité et sécurité, ainsi que de la performance de nos produits.\nEn relation avec l’organisme certificateur, vous pilotez l’obtention de la norme ISO 13485. Vous établissez une veille réglementaire pour faire certifier nos produits dans divers pays européens. Vous supervisez les actions liées à la matériovigilance et à la vigilance sanitaire. Vous participez au pilotage d’études cliniques et animez des formations et webinaires à destination de nos clients. Vous développez notre politique RSE et managez deux chargées de missions.\nVous disposez d’un Bac+5 en affaires réglementaires et/ou qualité, ainsi que d’une première expérience probante d’au moins 5 ans en laboratoire pharmaceutique ou autre société dans le D.M. Vous maîtrisez les normes MDR et ISO 13485. Vous aspirez à intégrer une structure à taille humaine capable de vous impliquer dans un projet de développement ambitieux. Vous êtes force de proposition et appréciez le travail en équipe. Organisé, rigoureux et méthodique, vous savez évoluer dans un environnement réglementaire exigeant. Vous êtes disponible pour participer à des congrès ou autres événements. Une bonne pratique de l’anglais est indispensable.\nPoste basé à Belfort (90).",
-      "salary": "51750-63250 EUR",
-      "explicitWorkMode": "",
-      "explicitContract": "À plein temps"
     },
     {
       "sourceLabel": "Himalayas",
@@ -505,14 +538,29 @@
       "url": "https://www.arbeitnow.ch/jobs/companies/celerion/senior-bioanalytical-principal-investigator-lbs-glp-study-director-100-fehraltorf-zurich-switzerland-267302",
       "location": "Fehraltorf (Zurich), Switzerland",
       "date": "2026-12-30T03:08:01.000Z",
-      "description": "Shape the future of bioanalysis for innovative medicines \n\nCelerion is one of the world's leading bioanalytical contract research organizations and has been supporting pharmaceutical and biotech drug development programs around the world for more than 40 years. \n\nTo strengthen our bioanalytical laboratory in the Ligand Binding Service Team in Fehraltorf / Zurich, we are looking for a \n\n(Senior) Bioanalytical Principal Investigator (100%)* \n\nIn this role, you will take scientific and operational ownership of regulated bioanalytical studies and method validations. You will serve as the primary client contact, lead study execution from planning through reporting, and play a key role in delivering high-quality data to support drug development programs worldwide. \n\n* This is a dual-level posting. The hiring team will determine the final level and title of the role based on the skills, experience, and capabilities required for the level offered. \n\nMain responsibilities \n\nStudy Leadership & Scientific Oversight \n\n- Lead and oversee GLP/GxP-compliant bioanalytical studies and method validations within the Ligand Binding Services (LBS) department. \n\n- Act as Study Director and/or Principal Investigator with full responsibility for assigned studies or study phases. \n\n- Develop and approve study plans, validation protocols, analytical reports and associated study documentation. \n\n- Review, evaluate and approve analytical data to ensure scientific integrity and regulatory compliance. \n\n- Ensure all study activities are conducted in accordance with applicable SOPs, regulatory requirements and client expectations. \n\nClient Management \n\n- Serve as the primary scientific and operational contact for assigned clients. \n\n- Provide regular project updates and maintain strong communication throughout the study lifecycle. \n\n- Support client meetings, scientific discussions and audits as required. \n\nOperational Excellence \n\n- Coordinate laboratory activities and ensure efficient study execution. \n\n- Train, mentor and support assigned laboratory personnel. \n\n- Contribute to process improvements and continuous enhancement of laboratory operations and quality standards. \n\n- Support bioanalytical data management activities and documentation review processes. \n\nAdditional Responsibilities for Senior-Level Candidates \n\n- Lead complex or strategic client programs. \n\n- Provide scientific mentoring and guidance to junior Principal Investigators and laboratory staff. \n\n- Act as a subject matter expert for ligand-binding and cell-based assay technologies. \n\n- Contribute to business development activities, client presentations and scientific initiatives. \n\nOur requirements \n\n- BSc / MSc in Life Sciences, Biochemistry, Biotechnology, Immunology or related field \n\n- At least 2 years professional experience, at least 6 years for senior position \n\n- Practical experience in relevant bioanalytical techniques (e.g. LBA, cell-based), preferably in an industry setting \n\n- Experience working in a regulated environment (GLP, GCP, GMP and/or ISO standards) \n\n- Strong analytical and problem-solving skills \n\n- Detail-oriented and highly organized, with the ability to manage multiple projects while maintaining a high level of quality and attention to detail \n\n- Excellent computer and time management skills \n\n- Highly self-motivated, reliable, and flexible, with a commitment to providing excellent service to clients. \n\n- Strong team player with the ability to collaborate effectively across functions \n\n- Excellent English (written and spoken), good German skills are advantageous \n\n- Previous experience as a Study Director, Principal Investigator or equivalent scientific leadership role is required for the senior position \n\n- Knowledge of biomarker, pharmacokinetic (PK), immunogenicity (ADA) or biologics bioanalysis \n\n- Experience working directly with pharmaceutical or biotechnology clients is advantageous \n\nYour chance \n\nWe provide an opportunity to assume work independently, secure long-term employment, and enjoy a competitive salary. \n\nYour workplace will be located within our state-of-the-art equipped automated facilities in cantone Zurich as part of an international organization. \n\nAdditionally, you will experience the advantages of flexible working hours and experience the benefits of a medium-sized company with flat organizational structure within a dynamic and international team. \n\nOur benefits: extra holidays, company-paid sickness and accident insurance, commuting allowance and access to Reka-Checks. \n\nPlease send your complete application directly via our careers page: https://www.celerion.com/careers \n\nRecruiting agencies: For this position, Celerion is not willing to take any unasked applications by recruiting offices. Thanks for your understanding. \nFind Jobs in Switzerland on Arbeitnow 4112 - Bioanalytical Services",
+      "description": "Shape the future of bioanalysis for innovative medicines \n\nCelerion is one of the world's leading bioanalytical contract research organizations and has been supporting pharmaceutical and biotech drug development programs around the world for more than 40 years. \n\nTo strengthen our bioanalytical laboratory in the Ligand Binding Service Team in Fehraltorf / Zurich, we are looking for a \n\n(Senior) Bioanalytical Principal Investigator (100%)* \n\nIn this role, you will take scientific and operational ownership of regulated bioanalytical studies and method validations. You will serve as the primary client contact, lead study execution from planning through reporting, and play a key role in delivering high-quality data to support drug development programs worldwide. \n\n* This is a dual-level posting. The hiring team will determine the final level and title of the role based on the skills, experience, and capabilities required for the level offered. \n\nMain responsibilities \n\nStudy Leadership & Scientific Oversight \n\n- Lead and oversee GLP/GxP-compliant bioanalytical studies and method validations within the Ligand Binding Services (LBS) department. \n\n- Act as Study Director and/or Principal Investigator with full responsibility for assigned studies or study phases. \n\n- Develop and approve study plans, validation protocols, analytical reports and associated study documentation. \n\n- Review, evaluate and approve analytical data to ensure scientific integrity and regulatory compliance. \n\n- Ensure all study activities are conducted in accordance with applicable SOPs, regulatory requirements and client expectations. \n\nClient Management \n\n- Serve as the primary scientific and operational contact for assigned clients. \n\n- Provide regular project updates and maintain strong communication throughout the study lifecycle. \n\n- Support client meetings, scientific discussions and audits as required. \n\nOperational Excellence \n\n- Coordinate laboratory activities and ensure efficient study execution. \n\n- Train, mentor and support assigned laboratory personnel. \n\n- Contribute to process improvements and continuous enhancement of laboratory operations and quality standards. \n\n- Support bioanalytical data management activities and documentation review processes. \n\nAdditional Responsibilities for Senior-Level Candidates \n\n- Lead complex or strategic client programs. \n\n- Provide scientific mentoring and guidance to junior Principal Investigators and laboratory staff. \n\n- Act as a subject matter expert for ligand-binding and cell-based assay technologies. \n\n- Contribute to business development activities, client presentations and scientific initiatives. \n\nOur requirements \n\n- BSc / MSc in Life Sciences, Biochemistry, Biotechnology, Immunology or related field \n\n- At least 2 years professional experience, at least 6 years for senior position \n\n- Practical experience in relevant bioanalytical techniques (e.g. LBA, cell-based), preferably in an industry setting \n\n- Experience working in a regulated environment (GLP, GCP, GMP and/or ISO standards) \n\n- Strong analytical and problem-solving skills \n\n- Detail-oriented and highly organized, with the ability to manage multiple projects while maintaining a high level of quality and attention to detail \n\n- Excellent computer and time management skills \n\n- Highly self-motivated, reliable, and flexible, with a commitment to providing excellent service to clients. \n\n- Strong team player with the ability to collaborate effectively across functions \n\n- Excellent English (written and spoken), good German skills are advantageous \n\n- Previous experience as a Study Director, Principal Investigator or equivalent scientific leadership role is required for the senior position \n\n- Knowledge of biomarker, pharmacokinetic (PK), immunogenicity (ADA) or biologics bioanalysis \n\n- Experience working directly with pharmaceutical or biotechnology clients is advantageous \n\nYour chance \n\nWe provide an opportunity to assume work independently, secure long-term employment, and enjoy a competitive salary. \n\nYour workplace will be located within our state-of-the-art equipped automated facilities in cantone Zurich as part of an international organization. \n\nAdditionally, you will experience the advantages of flexible working hours and experience the benefits of a medium-sized company with flat organizational structure within a dynamic and international team. \n\nOur benefits: extra holidays, company-paid sickness and accident insurance, commuting allowance and access to Reka-Checks. \n\nPlease send your complete application directly via our careers page: https://www.celerion.com/careers \n\nRecruiting agencies: For this position, Celerion is not willing to take any unasked applications by recruiting offices. Thanks for your understanding. \nFind more English Speaking Jobs in Switzerland on Arbeitnow 4112 - Bioanalytical Services",
       "explicitWorkMode": ""
+    },
+    {
+      "sourceLabel": "JSearch",
+      "isPureHealth": false,
+      "fromJSearch": true,
+      "cachedAt": "2027-01-01T14:17:15.296Z",
+      "title": "Responsable Affaires réglementaires et qualité - Dispositifs médicaux H/F",
+      "company": "RH Partners",
+      "url": "https://talents.studysmarter.fr/companies/rh-partners/belfort/responsable-affaires-reglementaires-et-qualite-dispositifs-medicaux-h-f-5747159/",
+      "location": "Belfort, FR",
+      "date": "2026-12-30T00:00:00.000Z",
+      "description": "Assembleur et distributeur de dispositifs de perfusion et de nutrition entérale, IMM France (International Medical Mediation) est une PME française de référence sur son marché et située à Belfort (90). Depuis 30 ans, IMM France est aux côtés des professionnels de santé et leur propose des dispositifs médicaux répondant aux plus hauts standards d’exigence. Présent sur la prise en charge des patients à domicile et en milieu hospitalier, nous développons des dispositifs permettant de réaliser antibiothérapie, hydratation ou chimiothérapie à domicile, le patient conservant ainsi une qualité de vie optimale.\nAfin de soutenir notre développement, nous recherchons notre nouveau Responsable Affaires Réglementaires et Qualité h/f. Sous la responsabilité de la Dirigeante, vous êtes garant de la conformité réglementaire de nos dispositifs médicaux au regard des exigences des normes MDR 2017/745, LEA et de la transparence. Vous êtes responsable du respect des normes, des exigences qualité et sécurité, ainsi que de la performance de nos produits.\nEn relation avec l’organisme certificateur, vous pilotez l’obtention de la norme ISO 13485. Vous établissez une veille réglementaire pour faire certifier nos produits dans divers pays européens. Vous supervisez les actions liées à la matériovigilance et à la vigilance sanitaire. Vous participez au pilotage d’études cliniques et animez des formations et webinaires à destination de nos clients. Vous développez notre politique RSE et managez deux chargées de missions.\nVous disposez d’un Bac+5 en affaires réglementaires et/ou qualité, ainsi que d’une première expérience probante d’au moins 5 ans en laboratoire pharmaceutique ou autre société dans le D.M. Vous maîtrisez les normes MDR et ISO 13485. Vous aspirez à intégrer une structure à taille humaine capable de vous impliquer dans un projet de développement ambitieux. Vous êtes force de proposition et appréciez le travail en équipe. Organisé, rigoureux et méthodique, vous savez évoluer dans un environnement réglementaire exigeant. Vous êtes disponible pour participer à des congrès ou autres événements. Une bonne pratique de l’anglais est indispensable.\nPoste basé à Belfort (90).",
+      "salary": "51750-63250 EUR",
+      "explicitWorkMode": "",
+      "explicitContract": "À plein temps"
     },
     {
       "sourceLabel": "LinkedIn",
       "isPureHealth": false,
       "fromJSearch": true,
-      "cachedAt": "2026-12-31T13:44:30.784Z",
+      "cachedAt": "2027-01-01T14:17:15.296Z",
       "title": "Consultant(e) Affaires Réglementaires – Pharma & Dispositifs Médicaux F/H",
       "company": "MEENT",
       "url": "https://fr.linkedin.com/jobs/view/consultant-e-affaires-r%C3%A9glementaires-%E2%80%93-pharma-dispositifs-m%C3%A9dicaux-f-h-at-meent-4507355980",
@@ -552,6 +600,21 @@
       "salary": "",
       "explicitWorkMode": "",
       "explicitContract": "À temps partiel"
+    },
+    {
+      "sourceLabel": "JSearch",
+      "isPureHealth": false,
+      "fromJSearch": true,
+      "cachedAt": "2027-01-01T14:17:15.296Z",
+      "title": "Consultant(e) Affaires Réglementaires – Pharma & Dispositifs Médicaux (H/F)",
+      "company": "VO RH",
+      "url": "https://www.unjobdanslebtp.fr/job/consultante-affaires-reglementaires-pharma-dispositifs-medicaux-h-f/",
+      "location": "Boulogne-Billancourt, FR",
+      "date": "2026-12-30T00:00:00.000Z",
+      "description": "Intégrer une société d'ingénierie experte en Life Science, créée en 2023, qui valorise le talent et l'énergie de ses collaborateurs pour porter des projets innovants et ambitieux.\n\nChez Meent Life Science, nous construisons avec nos collaborateurs une aventure fondée sur :\n\n– L'entraide et l'esprit d'équipe\n\n– La bienveillance et la stabilité\n\n– L'épanouissement et la progression professionnelle\n\nNous croyons qu'un collaborateur épanoui est un collaborateur performant. C'est pourquoi nous offrons un environnement stimulant, des opportunités de formation et un accompagnement durable dans votre carrière.\n\nMeent, c'est aussi une équipe à taille humaine, dynamique et ambitieuse, où chacun peut prendre sa place, faire entendre ses idées et contribuer concrètement à la réussite collective.\n\nLe poste :\n\nSelon votre expertise, vous pourrez intervenir sur des activités réglementaires en environnement pharmaceutique et/ou dispositifs médicaux :\n\nAffaires Réglementaires Pharma\n\n– Préparation, soumission et suivi des dossiers d'AMM et variations\n\n– Gestion des interactions avec les autorités de santé\n\n– Revue et mise à jour de la documentation réglementaire\n\n– Participation aux activités CMC, étiquetage, publicité ou lifecycle management\n\nAffaires Réglementaires Dispositifs Médicaux\n\n– Préparation et mise à jour des dossiers techniques\n\n– Accompagnement à la conformité MDR / IVDR et au marquage CE\n\n– Suivi des changements réglementaires et analyses d'impact\n\n– Coordination avec les organismes notifiés, équipes Qualité, R&D et partenaires externes\n\nActivités transverses\n\n– Assurer une veille réglementaire France, Europe et international\n\n– Contribuer aux audits, inspections et projets transverses\n\n– Accompagner les équipes internes dans l'interprétation des exigences réglementaires\n\n– Garantir la conformité et la traçabilité de la documentation réglementaire\n\nNos zones de mobilité\n\n– Île-de-France\n\n– Centre-Val de Loire\n\n– Normandie\n\n– Hauts-de-France\n\nNous accompagnons plusieurs clients industriels sur ces différentes régions et recherchons des profils ouverts à des missions adaptées à leur mobilité et à leur expertise.\n\nProfil recherché :\n\n– Vous êtes diplômé(e) d'un Bac+5 en Affaires Réglementaires, Pharmacie, Sciences, Ingénierie ou équivalent.\n\n– Vous disposez d'une première expérience ou d'une expérience confirmée en Affaires Réglementaires dans l'industrie pharmaceutique et/ou les dispositifs médicaux.\n\n– Vous connaissez les principaux référentiels applicables : EMA / ANSM / ICH pour la pharma et MDR / IVDR pour les dispositifs médicaux.\n\n– Vous êtes à l'aise avec la rédaction, la revue et la gestion de dossiers réglementaires.\n\n– Vous êtes rigoureux(se), autonome, organisé(e) et doté(e) d'un bon esprit d'analyse.\n\n– Vous disposez d'un niveau d'anglais opérationnel vous permettant d'évoluer dans un environnement international.\n\n– Votre mobilité couvre idéalement une ou plusieurs de nos régions d'intervention.",
+      "salary": "",
+      "explicitWorkMode": "",
+      "explicitContract": "À plein temps"
     },
     {
       "sourceLabel": "SmartRecruiters",
@@ -676,7 +739,7 @@
       "sourceLabel": "JSearch",
       "isPureHealth": false,
       "fromJSearch": true,
-      "cachedAt": "2026-12-31T13:44:30.784Z",
+      "cachedAt": "2027-01-01T14:17:15.296Z",
       "title": "Chargé Affaires Réglementaires Dispositifs Médicaux H/F- Cdi",
       "company": "Jobtome",
       "url": "https://fr.euspert.com/offres-emploi/paris/charge-affaires-reglementaires-dispositifs-medicaux-hf-cdi-4300012.html",
@@ -898,19 +961,6 @@
       "salary": "",
       "explicitWorkMode": "",
       "explicitContract": "À plein temps"
-    },
-    {
-      "sourceLabel": "SmartRecruiters",
-      "isPureHealth": true,
-      "title": "Quality Associate I",
-      "company": "AbbVie",
-      "url": "https://jobs.smartrecruiters.com/AbbVie/3743990017590287",
-      "location": "Waco, TX, us",
-      "date": "2026-12-22T18:21:27.374Z",
-      "description": "About AbbVie \nAbbVie's mission is to discover and deliver innovative medicines and solutions that solve serious health issues today and address the medical challenges of tomorrow. We strive to have a remarkable impact on people's lives across several key therapeutic areas including immunology, oncology and neuroscience - and products and services in our Allergan Aesthetics portfolio. For more information about AbbVie, please visit us at www.abbvie.com . Follow @abbvie on LinkedIn, Facebook , Instagram , X and YouTube. \n\nThis job works under moderate supervision to apply practical professional knowledge of the Quality Assurance area to execute assigned tasks and manage defined project or process components including non-conformance investigations. Responsible for completing investigations including Root Cause Analysis and action plans.\nKey Responsibilities \nThis job supports project outcomes including non-conformance investigation by completing defined tasks, collaborating with project leads and stakeholders, and following established processes and compliance requirements.\n- Collaborates with colleagues to investigate non-conformance events, perform root cause analysis, action planning and assessments, ensuring processes are executed accurately and align with quality standards.\n- Analyzes non-conformance (NC) events and NC trends to identify recurring issues and flag potential compliance risks for escalation and proper investigation.\n- Conducts review of NC events such as verifying prior corrective action implementations per event and adherence to procedural requirements, to maintain process reliability.\n- Develops detailed reports and records that clearly summarize audit Non-Conformance CAPA status and deviation data for review.\n- Contributes to practical recommendations to improve specific processes, reduce recurring nonconformances, and support adherence to quality procedures.\n\n- BS in Chemical Engineering or related field with 3-5 years relevant experience or MS in Chemical Engineering or related field with 1-3 years relevant experience\n- Preferred experience with engineering/operational/laboratory/ experience.\n- Has demonstrated competency within a discipline.\n- Possesses a strong technical knowledge and application of concepts, practices, and procedures. Works on problems of complex scope where analysis of situations or data involves multiple competing factors. Demonstrates judgment within defined procedures and practices to determine appropriate action.\n- Interacts well with diverse groups within manufacturing, operations and QA and maintains strong working relationships with internal and external collaborators.\n- Listens to and understands others points of view and articulates tactfully and respectfully one’s own perspective orally, in writing and in presentations.\n- Works well with other colleagues in a collaborative fast-paced goal driven environment.\n- Posses interpersonal skills to negotiate and reconcile differences.\n- Has a technical background in medical devices, pharmaceutical, biologics or similar industries (preferred).\n\nApplicable only to applicants applying to a position in any location with pay disclosure requirements under state or local law: ​\n- The compensation range described below is the range of possible base pay compensation that the Company believes in good faith it will pay for this role at the time of this posting based on the job grade for this position. Individual compensation paid within this range will depend on many factors including geographic location, and we may ultimately pay more or less than the posted range. This range may be modified in the future. ​\n\n- We offer a comprehensive package of benefits including paid time off (vacation, holidays, sick), medical/dental/vision insurance and 401(k) to eligible employees.​\n\n- This job is eligible to participate in our short-term incentive programs. ​\n\nNote: No amount of pay is considered to be wages or compensation until such amount is earned, vested, and determinable. The amount and availability of any bonus, commission, incentive, benefits, or any other form of compensation and benefits that are allocable to a particular employee remains in the Company's sole and absolute discretion unless and until paid and may be modified at the Company’s sole and absolute discretion, consistent with applicable law. ​\n\nAbbVie is an equal opportunity employer and is committed to operating with integrity, driving innovation, transforming lives and serving our community.  Equal Opportunity Employer/Veterans/Disabled. \nUS & Puerto Rico only - to learn more, visit https://www.abbvie.com/join-us/equal-employment-opportunity-employer.html \nUS & Puerto Rico applicants seeking a reasonable accommodation, click here to learn more:\nhttps://www.abbvie.com/join-us/reasonable-accommodations.html",
-      "salary": "78500-141000 USD",
-      "explicitWorkMode": "",
-      "explicitContract": "Full-time"
     },
     {
       "sourceLabel": "SmartRecruiters",
@@ -1297,18 +1347,6 @@
       "explicitContract": "permanent"
     },
     {
-      "sourceLabel": "Adzuna FR",
-      "isPureHealth": false,
-      "title": "Ingénieur(e) Affaires Réglementaires - Dispositifs Médicaux - F/H (CDI)",
-      "company": "NEO2 Consultant",
-      "url": "https://www.adzuna.fr/details/6005190825?utm_medium=api&utm_source=d2706a58",
-      "location": "1er Arrondissement, Paris",
-      "date": "2026-12-15T17:04:07Z",
-      "description": "L'ENTREPRISE Créée en 2008, NEO2 est une société de conseil et d'assistance technique, spécialisée dans les métiers de l’ingénierie de process et des infrastructures industrielles. Notre groupe compte plus de 800 collaborateurs et intervient auprès de grands comptes dans les secteurs de l’Energie, l’Environnement, la Pharmaceutique, la Santé, l'Agroalimentaire, Infrastructure / BTP, Naval, Défense, etc sur des projets industriels ou digitaux. Comment ? Nous détachons nos consultants ingénieurs,…",
-      "salary": "",
-      "explicitContract": "permanent"
-    },
-    {
       "sourceLabel": "Ashby",
       "isPureHealth": true,
       "title": "MDR Compliance Associate",
@@ -1532,10 +1570,10 @@
       "sourceLabel": "Adzuna FR",
       "isPureHealth": false,
       "title": "Ingénieur Affaires Règlementaires et Assurance Qualité Confirmé H/F",
-      "company": "Efor Group",
-      "url": "https://www.adzuna.fr/details/5995388327?utm_medium=api&utm_source=d2706a58",
-      "location": "Grenoble, Isère",
-      "date": "2026-12-09T04:53:13Z",
+      "company": "EFOR GROUP",
+      "url": "https://www.adzuna.fr/details/5994273826?utm_medium=api&utm_source=d2706a58",
+      "location": "Isère, Auvergne-Rhône-Alpes",
+      "date": "2026-12-08T08:22:11Z",
       "description": "Afin d'intervenir au sein des services Qualité et Réglementaires de nos clients, nous recherchons un Ingénieur Assurance Qualité Dispositifs Médicaux Senior(H/F). Vos missions: - Garantir la conformité et l'efficacité du système qualité selon les exigences ISO 13485 et du Règlement (UE) 2017/745 (MDR) ; - Définir et piloter les indicateurs qualité, analyser les tendances et proposer des axes d'amélioration ; - Superviser les processus de gestion des déviations, non-conformités, CAPA et Change C…",
       "salary": "39000-55000 €",
       "explicitContract": ""
@@ -1994,18 +2032,6 @@
       "salary": "",
       "explicitWorkMode": "",
       "explicitContract": "FullTime"
-    },
-    {
-      "sourceLabel": "Adzuna FR",
-      "isPureHealth": false,
-      "title": "Chargé d'Affaires Réglementaires - Dispositifs Médicaux - Rhône-Alpes H/F",
-      "company": "Consultys",
-      "url": "https://www.adzuna.fr/details/5970990431?utm_medium=api&utm_source=d2706a58",
-      "location": "France",
-      "date": "2026-11-19T04:21:42Z",
-      "description": "Nous contribuons à la mise sur le marché de produits de santé sûrs et innovants, tout en participant à la décarbonation, à l'optimisation des ressources et à la transformation numérique. Pour accompagner notre croissance, nous recrutons en CDI un(e) Chargé(e) d'Affaires Réglementaires - Dispositifs Médicaux. VOS MISSIONS - La constitution, la rédaction et la mise à jour des dossiers techniques (Technical Documentation), - L'analyse des exigences réglementaires applicables et leur mise en oeuvre…",
-      "salary": "39000-46000 €",
-      "explicitContract": ""
     },
     {
       "sourceLabel": "Greenhouse",
@@ -2756,18 +2782,6 @@
       "salary": "",
       "explicitWorkMode": "Hybrid",
       "explicitContract": "FullTime"
-    },
-    {
-      "sourceLabel": "Adzuna FR",
-      "isPureHealth": false,
-      "title": "Chargé d'Affaires Réglementaires Dispositifs Médicaux H/F",
-      "company": "PRIME ENGINEERING",
-      "url": "https://www.adzuna.fr/details/5888502088?utm_medium=api&utm_source=d2706a58",
-      "location": "France",
-      "date": "2026-09-18T03:00:29Z",
-      "description": "Vos missions principales : - Constituer, soumettre et maintenir les dossiers techniques de marquage CE et autres dossiers d'enregistrement pour les Dispositifs Médicaux. - Assurer la conformité des produits avec les réglementations en vigueur (MDR, IVDR, ISO 13485, etc.). - Participer à la stratégie réglementaire pour le développement et la mise sur le marché de nouveaux DM. - Réaliser une veille réglementaire active pour anticiper les évolutions des exigences nationales et internationales. - C…",
-      "salary": "",
-      "explicitContract": ""
     },
     {
       "sourceLabel": "Greenhouse",
